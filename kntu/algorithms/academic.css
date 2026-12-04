@@ -1,0 +1,542 @@
+/* ==========================================================================
+   Academic Design System — Shared Stylesheet
+   Contains only base design tokens, layout primitives, and components
+   shared across all course pages.
+   Supports Light (default) and Dark themes via [data-theme="dark"].
+   ========================================================================== */
+
+:root {
+  /* Typography */
+  --font-serif: "Georgia", "Cambria", "Times New Roman", Times, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Fira Code", Consolas, monospace;
+
+  /* Light Theme Palette (Academic Paper & Ink) */
+  --bg-page: #f8f7f4;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1efe9;
+  --bg-hover: #ebe8e0;
+
+  --text-primary: #1a1d23;
+  --text-secondary: #4a5260;
+  --text-muted: #6c7482;
+
+  --border-color: #d8d5cc;
+  --border-strong: #b8b3a6;
+
+  --accent-primary: #1b3a5c;
+  --accent-primary-hover: #132a44;
+  --accent-soft: rgba(27, 58, 92, 0.08);
+
+  --shadow-sm: 0 1px 2px rgba(26, 29, 35, 0.05);
+  --shadow-md: 0 4px 12px rgba(26, 29, 35, 0.06);
+
+  /* 7-Series Semantic Visualization Palette (Light) */
+  --series-1: #2b6cb0; /* Steel Blue */
+  --series-2: #2f855a; /* Forest Green */
+  --series-3: #0b7285; /* Deep Teal */
+  --series-4: #b7791f; /* Ochre */
+  --series-5: #c05621; /* Burnt Sienna */
+  --series-6: #9b2c2c; /* Crimson */
+  --series-7: #6b46c1; /* Royal Purple */
+
+  /* Layout & Spacing */
+  --container-max: 1120px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --transition-fast: 150ms ease;
+}
+
+[data-theme="dark"] {
+  /* Dark Theme Palette (Academic Slate) */
+  --bg-page: #111419;
+  --bg-surface: #191e26;
+  --bg-subtle: #212731;
+  --bg-hover: #28303d;
+
+  --text-primary: #e6eaf0;
+  --text-secondary: #a7b1c2;
+  --text-muted: #7d8899;
+
+  --border-color: #2c3442;
+  --border-strong: #3f4a5d;
+
+  --accent-primary: #6ca6e0;
+  --accent-primary-hover: #8bbcf0;
+  --accent-soft: rgba(108, 166, 224, 0.14);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+
+  /* 7-Series Semantic Visualization Palette (Dark) */
+  --series-1: #63b3ed;
+  --series-2: #68d391;
+  --series-3: #4fd1c5;
+  --series-4: #f6e05e;
+  --series-5: #f6ad55;
+  --series-6: #fc8181;
+  --series-7: #b794f4;
+}
+
+/* Base Reset */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  color: var(--text-primary);
+  background-color: var(--bg-page);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+/* Main Page Container */
+.page-container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 2rem 1.5rem 3.5rem;
+}
+
+/* ==========================================================================
+   Header, Navigation & Theme Switcher
+   ========================================================================== */
+.lecture-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--accent-primary);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  text-decoration: none;
+}
+
+.back-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.lecture-meta {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+  margin: 0 0 0.4rem;
+}
+
+.lecture-title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0 0 0.35rem;
+  color: var(--text-primary);
+}
+
+.lecture-subtitle {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  padding: 0.45rem 0.85rem;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast);
+}
+
+.theme-toggle:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.theme-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Sections, Cards & Inline Typography
+   ========================================================================== */
+.academic-section {
+  margin-bottom: 2rem;
+}
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.academic-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.summary-box {
+  border-left: 4px solid var(--accent-primary);
+  padding: 1.15rem 1.5rem;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-color);
+  border-right: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-box p {
+  margin: 0 0 0.65rem;
+  font-size: 0.98rem;
+  color: var(--text-primary);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.summary-box p:last-child {
+  margin-bottom: 0;
+}
+
+.math-inline {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+.code-inline {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.08rem 0.3rem;
+  background-color: var(--bg-subtle);
+  border-radius: 3px;
+}
+
+/* ==========================================================================
+   Shared Interactive Algorithm Components (Stepper, Status, Code Viewer)
+   ========================================================================== */
+.algo-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.algo-section-head .section-heading {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.complexity-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.complexity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.algo-idea {
+  margin: 0 0 1.15rem;
+  font-size: 0.96rem;
+  color: var(--text-primary);
+  text-align: justify;
+  hyphens: auto;
+}
+
+.viz-box {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 1rem 1rem 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.viz-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.viz-message {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+  flex: 1 1 280px;
+}
+
+.viz-metrics {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.metric-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.metric-pill-label {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.viz-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--border-color);
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.viz-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.viz-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.code-viewer {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  overflow-x: auto;
+  margin-top: 0.95rem;
+  padding: 0.55rem 0;
+}
+
+.code-line {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  line-height: 1.55;
+  padding: 0.08rem 0.9rem 0.08rem 0.5rem;
+  border-left: 3px solid transparent;
+  white-space: pre;
+  color: var(--text-primary);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.code-line-num {
+  display: inline-block;
+  width: 2rem;
+  margin-right: 0.75rem;
+  text-align: right;
+  color: var(--text-muted);
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.code-line.is-active {
+  background-color: rgba(183, 121, 31, 0.16);
+  border-left-color: var(--series-4);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .code-line.is-active {
+  background-color: rgba(246, 224, 94, 0.16);
+  border-left-color: var(--series-4);
+}
+
+.step-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.step-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.btn-academic {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1.05rem;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              color var(--transition-fast),
+              opacity var(--transition-fast);
+}
+
+.btn-academic:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  background-color: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--accent-primary-hover);
+  border-color: var(--accent-primary-hover);
+}
+
+[data-theme="dark"] .btn-primary {
+  color: #111419;
+}
+
+.btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--border-strong);
+}
+
+.step-progress {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Footer & Shared Responsive Rules
+   ========================================================================== */
+.academic-footer {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+@media (max-width: 720px) {
+  .page-container {
+    padding: 1.25rem 1rem 2.5rem;
+  }
+
+  .lecture-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .theme-toggle {
+    align-self: flex-start;
+  }
+
+  .academic-card,
+  .summary-box {
+    padding: 1rem 1.1rem;
+  }
+}

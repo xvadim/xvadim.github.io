@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекція №12. Хвильовий алгоритм. Пошук шляхів у лабіринтах</title>
+  <link rel="stylesheet" href="academic.css">
+  <link rel="stylesheet" href="lecture-12.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Заголовок лекції та перемикач теми -->
+    <header class="lecture-header">
+      <div>
+        <a class="back-link" href="index.html">← Програма курсу</a>
+        <p class="lecture-meta">Курс «Алгоритми та структури даних» · Лекція №12</p>
+        <h1 class="lecture-title">Хвильовий алгоритм</h1>
+        <p class="lecture-subtitle">Пошук найкоротших шляхів у лабіринтах на основі обходу в ширину (BFS)</p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Перемкнути тему оформлення"
+        aria-pressed="false"
+      >
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Темна тема</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Основні положення -->
+      <section class="academic-section" aria-labelledby="intro-heading">
+        <h2 id="intro-heading" class="section-heading">Представлення лабіринту</h2>
+        <div class="summary-box">
+          <p>
+            Двовимірний лабіринт зручно задавати матрицею, де <span class="code-inline">0</span> позначає стіну,
+            <span class="code-inline">1</span> — вільну клітину, <span class="code-inline">S</span> — старт
+            <span class="code-inline">(3, 3)</span>, а <span class="code-inline">F</span> — фініш
+            <span class="code-inline">(7, 7)</span>. Для внутрішнього поля <span class="math-inline">7 × 7</span>
+            використовується матриця <span class="math-inline">9 × 9</span> із зовнішньою рамкою зі стін, що усуває
+            потребу перевіряти вихід за межі масиву.
+          </p>
+          <p>
+            Рух дозволено у чотирьох напрямках (ліворуч, угору, праворуч, униз) за масивами зміщень
+            <span class="code-inline">di = [0, -1, 0, 1]</span> і <span class="code-inline">dj = [-1, 0, 1, 0]</span>.
+            Натискайте <strong>«Далі →»</strong>, щоб покроково простежити побудову хвильової матриці та відновлення найкоротшого маршруту.
+          </p>
+        </div>
+      </section>
+
+      <!-- 1. Поширення хвилі (wave) -->
+      <section class="academic-section" aria-labelledby="wave-heading">
+        <div class="algo-section-head">
+          <h2 id="wave-heading" class="section-heading">1. Поширення хвилі — функція wave(maze, start)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Час: O(n · m)</span>
+            <span class="complexity-badge">Пам’ять: O(n · m)</span>
+          </div>
+        </div>
+        <div class="academic-card" id="algo-wave">
+          <p class="algo-idea">
+            Хвильовий алгоритм виконує пошук у ширину (BFS) від стартової клітини <span class="code-inline">S</span>,
+            використовуючи чергу <span class="code-inline">Queue</span> та допоміжну хвильову матрицю
+            <span class="code-inline">wave_matrix</span>, ініціалізовану значеннями <span class="code-inline">-1</span>.
+            Для кожної досяжної клітини записується мінімальна кількість кроків від старту.
+          </p>
+          <div class="maze-mount" data-algo="wave"></div>
+        </div>
+      </section>
+
+      <!-- 2. Відновлення найкоротшого шляху (find_way) -->
+      <section class="academic-section" aria-labelledby="path-heading">
+        <div class="algo-section-head">
+          <h2 id="path-heading" class="section-heading">2. Відновлення шляху — функція find_way(maze, start, end)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Відновлення: O(L)</span>
+            <span class="complexity-badge">Загалом: O(n · m)</span>
+          </div>
+        </div>
+        <div class="academic-card" id="algo-path">
+          <p class="algo-idea">
+            Маючи заповнену хвильову матрицю, алгоритм рухається у зворотному напрямку — від фінішної клітини
+            <span class="code-inline">F</span> до стартової <span class="code-inline">S</span>.
+            На кожному кроці здійснюється перехід до сусідньої клітини, значення якої у хвильовій матриці рівно на одиницю менше за поточне.
+          </p>
+          <div class="maze-mount" data-algo="path"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="academic-footer">
+      <span>Лекція №12 · Хвильовий алгоритм (пошук шляхів у лабіринтах)</span>
+      <span>Інтерактивна візуалізація · HTML / CSS / JavaScript</span>
+    </footer>
+  </div>
+
+  <script src="maze-wave.js"></script>
+</body>
+</html>

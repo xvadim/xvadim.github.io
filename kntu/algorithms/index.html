@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Алгоритми і структури даних — ХНТУ</title>
+  <link rel="stylesheet" href="academic.css">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Шапка курсу -->
+    <header class="lecture-header">
+      <div>
+        <nav class="institution-bar" aria-label="Навчальний заклад і кафедра">
+          <a
+            class="academic-link"
+            href="https://kntu.net.ua/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Херсонський національний технічний університет</a>
+          <span class="institution-sep" aria-hidden="true">·</span>
+          <a
+            class="academic-link"
+            href="https://kntu.net.ua/ukr/Struktura/Kafedri-universitetu/Programnih-zasobiv-i-tehnologij"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Кафедра програмних засобів і технологій</a>
+        </nav>
+        <p class="lecture-meta">Факультет інформаційних технологій та дизайну · Бакалаврат · Обов’язкова дисципліна</p>
+        <h1 class="lecture-title">Алгоритми і структури даних</h1>
+        <p class="lecture-subtitle">Інтерактивний конспект і візуалізація алгоритмів курсу</p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Перемкнути тему оформлення"
+        aria-pressed="false"
+      >
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Темна тема</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Анотація дисципліни -->
+      <section class="academic-section" aria-labelledby="annotation-heading">
+        <h2 id="annotation-heading" class="section-heading">Анотація дисципліни</h2>
+        <div class="summary-box">
+          <p>
+            Дисципліна «Алгоритми і структури даних» є обов’язковою та відноситься до дисциплін, що формують
+            фахові компетентності, включає в себе ряд ключових тем і концепцій, спрямованих на формування
+            цілісної системи знань щодо розробки сучасних програмних засобів і систем.
+          </p>
+          <p>
+            Основна увага приділена структурам даних та оптимальним алгоритмам обробки. В даній дисципліні
+            даються базові поняття про алгоритми та приклади вирішення класичних задач. Дисципліна
+            «Алгоритми та структури даних» має важливе значення для розвитку професійних навичок
+            програмування, аналізу та обробки великих об’ємів даних.
+          </p>
+
+          <div class="course-meta-grid">
+            <div class="course-meta-item">
+              <span class="course-meta-label">Університет</span>
+              <span class="course-meta-value">
+                <a class="academic-link" href="https://kntu.net.ua/" target="_blank" rel="noopener noreferrer">
+                  Херсонський національний технічний університет
+                </a>
+              </span>
+            </div>
+            <div class="course-meta-item">
+              <span class="course-meta-label">Кафедра</span>
+              <span class="course-meta-value">
+                <a
+                  class="academic-link"
+                  href="https://kntu.net.ua/ukr/Struktura/Kafedri-universitetu/Programnih-zasobiv-i-tehnologij"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Програмних засобів і технологій
+                </a>
+              </span>
+            </div>
+            <div class="course-meta-item">
+              <span class="course-meta-label">Викладач</span>
+              <span class="course-meta-value">Хохлов В.А., к.т.н., доцент</span>
+            </div>
+            <div class="course-meta-item">
+              <span class="course-meta-label">Обсяг курсу</span>
+              <span class="course-meta-value">5 кредитів ЄКТС (150 год.)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Програма дисципліни -->
+      <section class="academic-section" aria-labelledby="program-heading">
+        <h2 id="program-heading" class="section-heading">Програма дисципліни</h2>
+        <ol class="syllabus-list">
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">01</span>
+              <span class="syllabus-title-text">Поняття алгоритму. Формальний та неформальний опис алгоритму</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item is-available">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">02</span>
+              <a class="syllabus-link" href="lecture-02.html">Аналіз алгоритмів</a>
+            </div>
+            <a class="syllabus-badge syllabus-badge-active" href="lecture-02.html">Візуалізація →</a>
+          </li>
+
+          <li class="syllabus-item is-available">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">03</span>
+              <a class="syllabus-link" href="lecture-03.html">Алгоритми сортування</a>
+            </div>
+            <a class="syllabus-badge syllabus-badge-active" href="lecture-03.html">Візуалізація →</a>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">04</span>
+              <span class="syllabus-title-text">Пошук підрядків в тексті. Алгоритм Кнута-Морріса-Пратта. Алгоритм Боєра-Мура</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">05</span>
+              <span class="syllabus-title-text">Хеш-таблиці. Колізії</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">06</span>
+              <span class="syllabus-title-text">Динамічні структури даних. Список</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">07</span>
+              <span class="syllabus-title-text">Динамічні структури даних. Стек, черга, дек</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">08</span>
+              <span class="syllabus-title-text">Пріоритетна черга. Двійкова купа</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">09</span>
+              <span class="syllabus-title-text">Структура даних Дерево. Операції над деревами. Двійкові упорядковані дерева</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">10</span>
+              <span class="syllabus-title-text">Структура даних Граф</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">11</span>
+              <span class="syllabus-title-text">Мінімаксний алгоритм</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item is-available">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">12</span>
+              <a class="syllabus-link" href="lecture-12.html">Хвильовий алгоритм. Пошук шляхів в лабіринтах</a>
+            </div>
+            <a class="syllabus-badge syllabus-badge-active" href="lecture-12.html">Візуалізація →</a>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">13</span>
+              <span class="syllabus-title-text">Методи генерації випадкових чисел</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">14</span>
+              <span class="syllabus-title-text">Евристичні алгоритми. Задача комівояжера</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+
+          <li class="syllabus-item">
+            <div class="syllabus-topic">
+              <span class="syllabus-num">15</span>
+              <span class="syllabus-title-text">Методи побудови алгоритмів. Задача про джип</span>
+            </div>
+            <span class="syllabus-badge syllabus-badge-pending">У розробці</span>
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="academic-footer">
+      <span>© ХНТУ, 2026 · Кафедра програмних засобів і технологій</span>
+      <span>Дисципліна «Алгоритми і структури даних»</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const btn = document.getElementById("theme-toggle");
+      const iconEl = document.getElementById("theme-icon");
+      const labelEl = document.getElementById("theme-label");
+
+      const SUN_SVG = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <line x1="12" y1="2" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+          <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+          <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+          <line x1="2" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+          <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+        </svg>`;
+
+      const MOON_SVG = `
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>`;
+
+      function applyTheme(theme) {
+        const isDark = theme === "dark";
+        if (isDark) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        } else {
+          document.documentElement.removeAttribute("data-theme");
+        }
+        btn.setAttribute("aria-pressed", String(isDark));
+        iconEl.innerHTML = isDark ? SUN_SVG : MOON_SVG;
+        labelEl.textContent = isDark ? "Світла тема" : "Темна тема";
+      }
+
+      let saved = null;
+      try {
+        saved = localStorage.getItem("academic-theme");
+      } catch (_) {}
+      const prefersDark =
+        window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      applyTheme(saved || (prefersDark ? "dark" : "light"));
+
+      btn.addEventListener("click", () => {
+        const currentDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const next = currentDark ? "light" : "dark";
+        applyTheme(next);
+        try {
+          localStorage.setItem("academic-theme", next);
+        } catch (_) {}
+      });
+    })();
+  </script>
+</body>
+</html>

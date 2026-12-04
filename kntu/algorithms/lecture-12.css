@@ -1,0 +1,179 @@
+/* ==========================================================================
+   Lecture 12 Styles — Maze Grid & Queue Visualization (lecture-12.html)
+   ========================================================================== */
+
+:root {
+  --maze-wall-bg: #2b323d;
+  --maze-wall-border: #1f252e;
+  --maze-visited-bg: rgba(43, 108, 176, 0.14);
+  --maze-visited-border: rgba(43, 108, 176, 0.38);
+}
+
+[data-theme="dark"] {
+  --maze-wall-bg: #0b0d11;
+  --maze-wall-border: #242b36;
+  --maze-visited-bg: rgba(99, 179, 237, 0.16);
+  --maze-visited-border: rgba(99, 179, 237, 0.36);
+}
+
+.maze-stage {
+  display: flex;
+  justify-content: center;
+  padding: 0.5rem 0 0.25rem;
+  overflow-x: auto;
+}
+
+.maze-grid {
+  display: grid;
+  grid-template-columns: 24px repeat(9, 40px);
+  gap: 3px;
+  align-items: center;
+  justify-items: center;
+}
+
+.maze-axis-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.maze-cell {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  position: relative;
+  transition: background-color var(--transition-fast),
+              border-color var(--transition-fast),
+              transform 120ms ease;
+  user-select: none;
+}
+
+.maze-cell.is-wall {
+  background-color: var(--maze-wall-bg);
+  border-color: var(--maze-wall-border);
+  color: transparent;
+}
+
+.maze-cell.is-unvisited {
+  color: var(--text-muted);
+  font-weight: 400;
+  font-size: 0.72rem;
+}
+
+.maze-cell.is-visited {
+  background-color: var(--maze-visited-bg);
+  border-color: var(--maze-visited-border);
+  color: var(--text-primary);
+}
+
+.maze-cell.is-queued {
+  background-color: rgba(11, 114, 133, 0.22);
+  border-color: var(--series-3);
+}
+
+.maze-cell.is-current {
+  background-color: var(--series-4);
+  border-color: var(--series-4);
+  color: #1a1d23;
+  transform: scale(1.06);
+  z-index: 2;
+}
+
+.maze-cell.is-checking {
+  border: 2px solid var(--series-6);
+  box-shadow: 0 0 0 2px rgba(155, 44, 44, 0.18);
+  z-index: 2;
+}
+
+.maze-cell.is-path {
+  background-color: var(--series-2);
+  border-color: var(--series-2);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .maze-cell.is-path {
+  color: #111419;
+}
+
+.maze-cell.is-start {
+  background-color: var(--series-7);
+  border-color: var(--series-7);
+  color: #ffffff;
+}
+
+.maze-cell.is-finish {
+  background-color: var(--series-6);
+  border-color: var(--series-6);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .maze-cell.is-start,
+[data-theme="dark"] .maze-cell.is-finish {
+  color: #111419;
+}
+
+.maze-cell-tag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* Queue / Path Strip under Maze */
+.queue-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-color);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.queue-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.14rem 0.45rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: 3px;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.queue-chip.is-head {
+  border-color: var(--series-4);
+  background-color: var(--accent-soft);
+}
+
+.queue-chip.is-empty {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+@media (max-width: 520px) {
+  .maze-grid {
+    grid-template-columns: 18px repeat(9, 30px);
+    gap: 2px;
+  }
+
+  .maze-cell {
+    width: 30px;
+    height: 30px;
+    font-size: 0.72rem;
+  }
+}

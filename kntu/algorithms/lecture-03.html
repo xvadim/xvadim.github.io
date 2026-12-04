@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекція №3. Алгоритми сортування</title>
+  <link rel="stylesheet" href="academic.css">
+  <link rel="stylesheet" href="lecture-03.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Заголовок лекції та перемикач теми -->
+    <header class="lecture-header">
+      <div>
+        <a class="back-link" href="index.html">← Програма курсу</a>
+        <p class="lecture-meta">Курс «Алгоритми та структури даних» · Лекція №3</p>
+        <h1 class="lecture-title">Алгоритми сортування</h1>
+        <p class="lecture-subtitle">
+          Бульбашкове сортування, сортування вибором, сортування злиттям та швидке сортування
+        </p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Перемкнути тему оформлення"
+        aria-pressed="false"
+      >
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Темна тема</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- Короткий вступ -->
+      <section class="academic-section" aria-labelledby="intro-heading">
+        <h2 id="intro-heading" class="section-heading">Загальні відомості</h2>
+        <div class="summary-box">
+          <p>
+            Упорядковані дані дозволяють застосовувати значно ефективніші методи обробки (наприклад, бінарний
+            пошук замість повного перебору), тому алгоритми сортування є фундаментальною частиною програмування.
+          </p>
+          <p>
+            Нижче наведено покрокові візуалізації чотирьох базових алгоритмів на однаковому початковому масиві —
+            натискайте кнопку <strong>«Далі»</strong>, щоб відстежувати виконання кожного кроку, активний рядок коду
+            та кількість порівнянь.
+          </p>
+        </div>
+      </section>
+
+      <!-- 1. Бульбашкове сортування -->
+      <section class="academic-section" aria-labelledby="bubble-heading">
+        <div class="algo-section-head">
+          <h2 id="bubble-heading" class="section-heading">1. Бульбашкове сортування (Bubble Sort)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Складність: O(n²)</span>
+          </div>
+        </div>
+        <div class="academic-card" id="algo-bubble">
+          <p class="algo-idea">
+            Алгоритм послідовно перебирає пари сусідніх елементів і міняє їх місцями, якщо попередній елемент більший за наступний.
+            Після кожного проходу найбільший елемент невідсортованої частини «спливає» на свою остаточну позицію в кінці масиву.
+          </p>
+          <div class="algo-mount" data-algo="bubble"></div>
+        </div>
+      </section>
+
+      <!-- 2. Сортування вибором -->
+      <section class="academic-section" aria-labelledby="selection-heading">
+        <div class="algo-section-head">
+          <h2 id="selection-heading" class="section-heading">2. Сортування вибором (Selection Sort)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Складність: O(n²)</span>
+          </div>
+        </div>
+        <div class="academic-card" id="algo-selection">
+          <p class="algo-idea">
+            На кожному проході алгоритм знаходить індекс мінімального елемента серед ще невідсортованих та обмінює його з першим невідсортованим елементом.
+            Далі межа відсортованої частини зсувається на одну позицію праворуч, доки не буде впорядковано весь масив.
+          </p>
+          <div class="algo-mount" data-algo="selection"></div>
+        </div>
+      </section>
+
+      <!-- 3. Сортування злиттям -->
+      <section class="academic-section" aria-labelledby="merge-heading">
+        <div class="algo-section-head">
+          <h2 id="merge-heading" class="section-heading">3. Сортування злиттям (Merge Sort)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Складність: O(n · log n)</span>
+            <span class="complexity-badge">Пам’ять: O(n)</span>
+          </div>
+        </div>
+        <div class="academic-card" id="algo-merge">
+          <p class="algo-idea">
+            Рекурсивний алгоритм за принципом «розділяй і володарюй», який розбиває масив навпіл і окремо сортує кожну частину.
+            Потім два впорядковані підмасиви зливаються в один через допоміжний масив <span class="code-inline">aux</span>, на кожному кроці обираючи менший із двох перших елементів.
+          </p>
+          <div class="algo-mount" data-algo="merge"></div>
+        </div>
+      </section>
+
+      <!-- 4. Швидке сортування (без коду) -->
+      <section class="academic-section" aria-labelledby="quick-heading">
+        <div class="algo-section-head">
+          <h2 id="quick-heading" class="section-heading">4. Швидке сортування (Quick Sort)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Середня: O(n · log n)</span>
+            <span class="complexity-badge">Найгірша: O(n²)</span>
+          </div>
+        </div>
+        <div class="academic-card" id="algo-quick">
+          <p class="algo-idea">
+            Алгоритм Т. Хоара обирає опорний елемент (<em>pivot</em>) і переставляє елементи так, щоб менші за опорний опинилися ліворуч від нього, а більші або рівні — праворуч.
+            Далі та сама процедура рекурсивно застосовується до лівого та правого підмасивів.
+          </p>
+          <div class="algo-mount" data-algo="quick"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="academic-footer">
+      <span>Лекція №3 · Алгоритми сортування</span>
+      <span>Інтерактивна візуалізація · HTML / CSS / JavaScript</span>
+    </footer>
+  </div>
+
+  <script src="sorting.js"></script>
+</body>
+</html>

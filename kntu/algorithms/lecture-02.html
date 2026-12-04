@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекція №2. Аналіз алгоритмів — Нотація Big O</title>
+  <link rel="stylesheet" href="academic.css">
+  <link rel="stylesheet" href="lecture-02.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- 1. Тема лекції та перемикач теми -->
+    <header class="lecture-header">
+      <div>
+        <a class="back-link" href="index.html">← Програма курсу</a>
+        <p class="lecture-meta">Курс «Алгоритми та структури даних» · Лекція №2</p>
+        <h1 class="lecture-title">Аналіз алгоритмів</h1>
+        <p class="lecture-subtitle">Оцінка ефективності алгоритмів. Функція Big O (О-нотація)</p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Перемкнути тему оформлення"
+        aria-pressed="false"
+      >
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Темна тема</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- 2. Основні положення лекції (4 речення) -->
+      <section class="academic-section" aria-labelledby="summary-heading">
+        <h2 id="summary-heading" class="section-heading">Основні положення</h2>
+        <div class="summary-box">
+          <p>
+            Складність алгоритму — це оцінка витрат ресурсів (часу — <em>Time Complexity</em> та пам’яті —
+            <em>Space Complexity</em>) залежно від обсягу вхідних даних <span class="math-inline">n</span>,
+            яка дозволяє об’єктивно порівнювати алгоритми незалежно від мови програмування чи апаратного забезпечення.
+          </p>
+          <p>
+            Під час аналізу визначальною є асимптотична складність — характер зростання кількості основних
+            операцій при прагненні <span class="math-inline">n</span> до нескінченності, а не точний час виконання програми в секундах.
+          </p>
+          <p>
+            Нотація Big O («порядок зростання») задає верхню межу складності алгоритму й описує його поведінку в найгіршому випадку.
+          </p>
+          <p>
+            Вибір алгоритму з нижчим порядком зростання (наприклад, <span class="code-inline">O(log n)</span>
+            або <span class="code-inline">O(n)</span> замість <span class="code-inline">O(n²)</span> чи
+            <span class="code-inline">O(n!)</span>) є вирішальним для ефективності обробки великих обсягів даних.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Зведений графік для наведених О-функцій -->
+      <section class="academic-section" aria-labelledby="combined-chart-heading">
+        <h2 id="combined-chart-heading" class="section-heading">Порівняльний графік зростання функцій Big O</h2>
+        <div class="academic-card">
+          <div class="chart-header">
+            <p class="chart-caption" id="chart-scale-note">
+              Вісь Y обмежена значенням 1000 для наочності порівняння на лінійній шкалі; логарифми обчислено за основою 2.
+            </p>
+            <label class="toggle-switch" for="toggle-factorial">
+              <input type="checkbox" id="toggle-factorial" checked>
+              <span class="toggle-track" aria-hidden="true"></span>
+              <span>Показувати <span class="code-inline">O(n!)</span></span>
+            </label>
+          </div>
+          <div id="chart-legend" class="chart-legend" role="group" aria-label="Фільтр функцій на графіку"></div>
+          <div class="main-chart-container">
+            <svg
+              id="main-chart"
+              class="main-chart-svg"
+              viewBox="0 0 960 440"
+              role="img"
+              aria-label="Порівняльний графік функцій складності Big O"
+            ></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Слайдер для зміни значення n -->
+      <section class="academic-section" aria-labelledby="controls-heading">
+        <h2 id="controls-heading" class="section-heading">Параметр вхідних даних</h2>
+        <div class="academic-card control-panel">
+          <div class="slider-group">
+            <label for="n-slider" class="slider-label">
+              Розмір вхідних даних <span class="math-inline">n</span>:
+            </label>
+            <span class="slider-bounds">1</span>
+            <input
+              type="range"
+              id="n-slider"
+              class="academic-range"
+              min="1"
+              max="10"
+              step="1"
+              value="6"
+              aria-label="Значення параметра n"
+            >
+            <span class="slider-bounds">10</span>
+            <output id="n-value" for="n-slider" class="slider-value-badge">n = 6</output>
+          </div>
+
+          <div class="segmented-control" role="group" aria-label="Масштаб осі Y">
+            <button type="button" id="scale-linear" aria-pressed="true">Лінійна шкала Y</button>
+            <button type="button" id="scale-log" aria-pressed="false">Логарифмічна шкала Y</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Таблиця з двома рядками -->
+      <section class="academic-section" aria-labelledby="table-heading">
+        <h2 id="table-heading" class="section-heading">Таблиця значень функцій Big O</h2>
+        <div class="table-wrapper">
+          <table class="academic-table" aria-describedby="table-heading">
+            <thead>
+              <tr id="table-head-row">
+                <!-- Заповнюється скриптом: назви О-функцій -->
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="table-values-row">
+                <!-- Заповнюється скриптом: значення О-функцій для поточного n -->
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3b. Індивідуальні графіки для кожної О-функції -->
+      <section class="academic-section" aria-labelledby="individual-charts-heading">
+        <h2 id="individual-charts-heading" class="section-heading">Індивідуальні графіки функцій складності</h2>
+        <div id="small-multiples" class="small-multiples-grid">
+          <!-- Генерується скриптом -->
+        </div>
+      </section>
+    </main>
+
+    <footer class="academic-footer">
+      <span>Лекція №2 · Аналіз алгоритмів (Big O)</span>
+      <span>Інтерактивна візуалізація · HTML / CSS / JavaScript</span>
+    </footer>
+  </div>
+
+  <script src="big-o.js"></script>
+</body>
+</html>
