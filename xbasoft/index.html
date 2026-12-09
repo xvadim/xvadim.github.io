@@ -1,20 +1,1156 @@
-<html>
-<heab>
-<meta name="google-site-verification" content="WlTn-FcyUh22JbNYOQmbTVUpV8SsZ1Hf2-vBns50QZw" />
-</heab>
-    <body>
-        <script>
-            var lang = window.navigator.userLanguage || window.navigator.language;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="js/analytics.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="WlTn-FcyUh22JbNYOQmbTVUpV8SsZ1Hf2-vBns50QZw">
+    <title>XBASoft — Small, Thoughtful Apps &amp; Classic Board Games</title>
+    <meta name="description" content="Discover timeless strategy board games, card and dice classics, and lightweight mobile utilities crafted in Ukraine by XBASoft.">
+    <meta name="author" content="Vadym Khokhlov">
+    <link rel="canonical" href="https://xvadim.github.io/xbasoft/">
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xvadim.github.io/xbasoft/">
+    <meta property="og:title" content="XBASoft — Small, Thoughtful Apps &amp; Classic Board Games">
+    <meta property="og:description" content="Timeless strategy board games, card and dice classics, and lightweight mobile utilities crafted in Ukraine.">
+    <meta property="og:image" content="https://xvadim.github.io/xbasoft/images/hero-xbasoft.jpg">
 
-            if (lang.indexOf('uk') == 0)
-                window.location = 'index_uk.html';
-            else if (lang.indexOf('ru') == 0)
-                window.location = 'index_ru.html';
-            else
-                window.location = 'index_en.html';
-        </script>
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="XBASoft — Small, Thoughtful Apps &amp; Classic Board Games">
+    <meta name="twitter:description" content="Timeless strategy board games, card and dice classics, and lightweight mobile utilities crafted in Ukraine.">
+    <meta name="twitter:image" content="https://xvadim.github.io/xbasoft/images/hero-xbasoft.jpg">
 
-        <h1>XBASoft :: Small but useful apps and games</h1>
-    </body>
+    <!-- Multi-language SEO -->
+    <link rel="alternate" hreflang="en" href="https://xvadim.github.io/xbasoft/?lang=en">
+    <link rel="alternate" hreflang="uk" href="https://xvadim.github.io/xbasoft/?lang=uk">
+    <link rel="alternate" hreflang="x-default" href="https://xvadim.github.io/xbasoft/">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "XBASoft",
+      "url": "https://xvadim.github.io/xbasoft/",
+      "founder": {
+        "@type": "Person",
+        "name": "Vadym Khokhlov"
+      },
+      "description": "Independent mobile studio in Ukraine creating classic strategy board games, card and dice games, and lightweight utilities."
+    }
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-color: #0d1520;
+            --bg-elevated: #131f30;
+            --surface-color: #18273b;
+            --surface-hover: #1f324c;
+            --border-subtle: rgba(148, 184, 224, 0.14);
+            --border-accent: rgba(245, 200, 66, 0.35);
+            --text-primary: #eef4fb;
+            --text-secondary: #a8bbd2;
+            --text-muted: #7a91ad;
+            --accent-gold: #f5c842;
+            --accent-gold-soft: rgba(245, 200, 66, 0.14);
+            --accent-blue: #4da6ff;
+            --accent-blue-soft: rgba(77, 166, 255, 0.14);
+            --on-gold: #131c29;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --radius-sm: 8px;
+            --shadow-card: 0 12px 32px rgba(4, 9, 17, 0.42);
+            --shadow-hero: 0 24px 60px rgba(3, 8, 16, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 14% 8%, rgba(77, 166, 255, 0.12), transparent 38%),
+                radial-gradient(circle at 86% 16%, rgba(245, 200, 66, 0.09), transparent 36%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4, .brand-name {
+            font-family: 'El Messiri', sans-serif;
+            letter-spacing: 0.01em;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13, 21, 32, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.9rem 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: linear-gradient(180deg, #2d8cff 0%, #2d8cff 50%, #f5c842 50%, #f5c842 100%);
+            display: grid;
+            place-items: center;
+            box-shadow: 0 4px 14px rgba(77, 166, 255, 0.28);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .brand-mark::after {
+            content: "X";
+            font-family: 'El Messiri', sans-serif;
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: #0d1520;
+            background: rgba(255, 255, 255, 0.88);
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            display: grid;
+            place-items: center;
+            line-height: 1;
+        }
+
+        .brand-text {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.1;
+        }
+
+        .brand-name {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .brand-tagline {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        .lang-switcher {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .lang-btn {
+            background: rgba(255, 255, 255, 0.06);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.42rem 0.85rem;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: 'El Messiri', sans-serif;
+            font-size: 0.92rem;
+            font-weight: 600;
+            transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+        }
+
+        .lang-btn:hover {
+            background: var(--surface-color);
+            border-color: rgba(77, 166, 255, 0.45);
+        }
+
+        .lang-btn.active {
+            background: var(--accent-gold);
+            color: var(--on-gold);
+            border-color: var(--accent-gold);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 4rem 0 3.5rem;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        @media (min-width: 960px) {
+            .hero {
+                padding: 5rem 0 4.25rem;
+            }
+            .hero-grid {
+                grid-template-columns: 1.05fr 1fr;
+                gap: 3.5rem;
+            }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.36rem 0.9rem;
+            border-radius: 999px;
+            background: rgba(77, 166, 255, 0.1);
+            border: 1px solid rgba(77, 166, 255, 0.28);
+            color: #c8e2ff;
+            font-size: 0.84rem;
+            font-weight: 500;
+            margin-bottom: 1.25rem;
+        }
+
+        .ua-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #2d8cff 0%, #2d8cff 50%, #f5c842 50%, #f5c842 100%);
+            flex-shrink: 0;
+            box-shadow: 0 0 8px rgba(245, 200, 66, 0.4);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.15rem, 4.5vw, 3.4rem);
+            line-height: 1.15;
+            color: var(--text-primary);
+            margin-bottom: 1.25rem;
+            background: linear-gradient(125deg, #ffffff 15%, #cbe4ff 62%, #f5c842 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-secondary);
+            font-size: 1.04rem;
+            margin-bottom: 1rem;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.9rem;
+            margin-top: 1.75rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.78rem 1.5rem;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.96rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent-gold);
+            color: var(--on-gold);
+            box-shadow: 0 8px 24px rgba(245, 200, 66, 0.25);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 28px rgba(245, 200, 66, 0.36);
+            background: #ffd459;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-2px);
+            background: var(--surface-color);
+            border-color: rgba(77, 166, 255, 0.45);
+        }
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-frame {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            border: 1px solid rgba(245, 200, 66, 0.26);
+            box-shadow: var(--shadow-hero);
+            background: var(--bg-elevated);
+            aspect-ratio: 4 / 3;
+        }
+
+        .hero-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .hero-frame:hover img {
+            transform: scale(1.03);
+        }
+
+        .hero-frame::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        /* Section Headings */
+        .section {
+            padding: 3.5rem 0;
+        }
+
+        .section-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            margin-bottom: 2.25rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-header.with-filters {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .section-title {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-top: 0.35rem;
+        }
+
+        /* Filter Tabs */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-secondary);
+            border: 1px solid var(--border-subtle);
+            padding: 0.48rem 1rem;
+            border-radius: 999px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .filter-btn:hover {
+            color: var(--text-primary);
+            background: var(--surface-color);
+            border-color: rgba(77, 166, 255, 0.4);
+        }
+
+        .filter-btn.active {
+            background: var(--accent-blue);
+            color: #08121f;
+            border-color: var(--accent-blue);
+            font-weight: 600;
+        }
+
+        /* Main Apps Grid */
+        .apps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .apps-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .apps-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .app-card {
+            display: flex;
+            flex-direction: column;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: transform 0.28s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.25s ease, box-shadow 0.28s ease;
+        }
+
+        .app-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--border-accent);
+            box-shadow: 0 20px 40px rgba(4, 9, 17, 0.6), 0 0 0 1px rgba(245, 200, 66, 0.16);
+        }
+
+        .app-card.hidden {
+            display: none;
+        }
+
+        /* Card Visual Headers */
+        .card-media {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            overflow: hidden;
+            background: #0a111a;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        /* Full-bleed landscape feature banners (1024x500 — use contain + dark bg so edge lettering is never clipped) */
+        .card-media--banner {
+            background: #14100d;
+        }
+
+        .card-media--banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .app-card:hover .card-media--banner img {
+            transform: scale(1.05);
+        }
+
+        /* Portrait phone screenshot showcase with blurred backdrop */
+        .card-media--portrait {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-media--portrait .media-backdrop {
+            position: absolute;
+            inset: -12px;
+            width: calc(100% + 24px);
+            height: calc(100% + 24px);
+            object-fit: cover;
+            filter: blur(18px) brightness(0.45) saturate(1.2);
+            transform: scale(1.08);
+        }
+
+        .card-media--portrait .media-foreground {
+            position: relative;
+            z-index: 1;
+            height: 88%;
+            width: auto;
+            border-radius: 10px;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            transition: transform 0.35s ease;
+        }
+
+        .app-card:hover .card-media--portrait .media-foreground {
+            transform: scale(1.05) translateY(-2px);
+        }
+
+        /* Utility icon showcase */
+        .card-media--utility {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background:
+                radial-gradient(circle at 30% 25%, rgba(77, 166, 255, 0.24), transparent 55%),
+                radial-gradient(circle at 75% 75%, rgba(245, 200, 66, 0.18), transparent 55%),
+                linear-gradient(135deg, #101c2e 0%, #172a45 100%);
+        }
+
+        .card-media--utility::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 24px 24px;
+            opacity: 0.7;
+        }
+
+        .utility-icon-wrap {
+            position: relative;
+            z-index: 1;
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            background: rgba(13, 21, 32, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+            display: grid;
+            place-items: center;
+            transition: transform 0.35s ease;
+        }
+
+        .utility-icon-wrap img {
+            width: 58px;
+            height: 58px;
+            object-fit: contain;
+            border-radius: 12px;
+        }
+
+        .app-card:hover .utility-icon-wrap {
+            transform: scale(1.08);
+        }
+
+        /* Card Body */
+        .card-body {
+            padding: 1.25rem 1.35rem 1.35rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.6rem;
+        }
+
+        .cat-pill {
+            font-size: 0.74rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            padding: 0.22rem 0.62rem;
+            border-radius: 999px;
+            background: var(--accent-blue-soft);
+            color: #96cbff;
+        }
+
+        .cat-pill--gold {
+            background: var(--accent-gold-soft);
+            color: #f8d86b;
+        }
+
+        .card-title {
+            font-size: 1.38rem;
+            color: var(--text-primary);
+            margin-bottom: 0.45rem;
+            line-height: 1.25;
+        }
+
+        .card-desc {
+            color: var(--text-secondary);
+            font-size: 0.92rem;
+            line-height: 1.55;
+            margin-bottom: 1.15rem;
+            flex: 1;
+        }
+
+        .card-link-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--accent-gold);
+            transition: gap 0.2s ease;
+        }
+
+        .app-card:hover .card-link-hint {
+            gap: 0.6rem;
+        }
+
+        /* Classic Archive Section */
+        .archive-section {
+            padding: 2.5rem 0 4.5rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .archive-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+        }
+
+        @media (min-width: 600px) {
+            .archive-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 960px) {
+            .archive-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .archive-tile {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 1.15rem;
+            background: rgba(24, 39, 59, 0.55);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .archive-tile:hover {
+            background: var(--surface-color);
+            border-color: rgba(77, 166, 255, 0.42);
+            transform: translateY(-2px);
+        }
+
+        .archive-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: rgba(13, 21, 32, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+        }
+
+        .archive-icon--monogram {
+            display: grid;
+            place-items: center;
+            font-family: 'El Messiri', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            background: linear-gradient(135deg, #162942, #223b5e);
+        }
+
+        .archive-info {
+            min-width: 0;
+        }
+
+        .archive-info h4 {
+            font-size: 1.12rem;
+            color: var(--text-primary);
+            line-height: 1.25;
+            margin-bottom: 0.2rem;
+        }
+
+        .archive-info p {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        /* Footer */
+        .site-footer {
+            border-top: 1px solid var(--border-subtle);
+            padding: 2.5rem 0 3rem;
+            background: rgba(8, 14, 22, 0.65);
+        }
+
+        .footer-accent {
+            height: 3px;
+            width: 72px;
+            margin: 0 auto 1.5rem;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--accent-blue) 0%, var(--accent-blue) 50%, var(--accent-gold) 50%, var(--accent-gold) 100%);
+        }
+
+        .footer-content {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.45rem;
+            align-items: center;
+        }
+
+        .footer-links {
+            margin-top: 0.5rem;
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: var(--accent-blue);
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .brand-tagline {
+                display: none;
+            }
+            .hero {
+                padding: 2.5rem 0 2.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="#" class="brand" aria-label="XBASoft Home">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span class="brand-text">
+                <span class="brand-name">XBASoft</span>
+                <span class="brand-tagline" data-i18n="brandTagline">Indie Mobile Studio</span>
+            </span>
+        </a>
+
+        <div class="lang-switcher" role="group" aria-label="Language switcher">
+            <button type="button" class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
+            <button type="button" class="lang-btn" data-lang="uk" onclick="setLanguage('uk')">🇺🇦 UK</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="ua-dot" aria-hidden="true"></span>
+                    <span data-i18n="heroBadge">Crafted in Ukraine</span>
+                </div>
+                <h1 data-i18n="heroTitle">Small, thoughtful apps &amp; timeless board games</h1>
+                <p data-i18n="heroDesc1">XBASoft is an independent studio building clean, lightweight mobile games and practical utilities. We bring ancient strategy board games from around the world — alongside classic card, dice, and everyday tools — to modern smartphones.</p>
+                <p data-i18n="heroDesc2">Simple to pick up, rewarding to master, and built with care for players who appreciate craft over clutter.</p>
+
+                <div class="hero-actions">
+                    <a href="#apps" class="btn btn-primary" data-i18n="heroCtaPrimary">Explore Apps</a>
+                    <a href="#archive" class="btn btn-secondary" data-i18n="heroCtaArchive">Classic Archive</a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-frame">
+                    <img src="images/hero-xbasoft.jpg"
+                         alt="Warm study room with a window overlooking a sunlit golden Ukrainian wheat field and blue sky, a brass barometer on the wall, and a wooden table with Mancala, Seega, Yunnori, Puluc, playing cards, dice, and the MK-61 calculator"
+                         data-i18n-alt="heroImgAlt">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Apps & Games -->
+    <section class="section" id="apps">
+        <div class="container">
+            <div class="section-header with-filters">
+                <div>
+                    <h2 class="section-title" data-i18n="appsHeading">Featured Apps &amp; Games</h2>
+                    <p class="section-subtitle" data-i18n="appsSubheading">Choose a category or explore the full collection below.</p>
+                </div>
+
+                <div class="filter-bar" role="group" aria-label="App category filters">
+                    <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true" data-i18n="filterAll">All</button>
+                    <button type="button" class="filter-btn" data-filter="board" aria-pressed="false" data-i18n="filterBoard">Board Games</button>
+                    <button type="button" class="filter-btn" data-filter="cards-dice" aria-pressed="false" data-i18n="filterCardsDice">Cards &amp; Dice</button>
+                    <button type="button" class="filter-btn" data-filter="utility" aria-pressed="false" data-i18n="filterUtilities">Utilities</button>
+                </div>
+            </div>
+
+            <div class="apps-grid" id="appsGrid">
+                <!-- Mancala -->
+                <a href="mancala/index.html" class="app-card" data-category="board">
+                    <div class="card-media card-media--portrait">
+                        <img class="media-backdrop" src="mancala/images/image4.webp" alt="" aria-hidden="true" loading="lazy">
+                        <img class="media-foreground" src="mancala/images/image4.webp" alt="Mancala Games preview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill" data-i18n="catBoard">Board Game</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appMancalaTitle">Mancala Games</h3>
+                        <p class="card-desc" data-i18n="appMancalaDesc">Play Kalah, Oware, Congkak, and Turkish Mangala — timeless seed-sowing strategy games with AI and online multiplayer.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Yunnori -->
+                <a href="yunnori/index.html" class="app-card" data-category="board">
+                    <div class="card-media card-media--banner">
+                        <img src="yunnori/images/feature.webp" alt="Yunnori preview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill" data-i18n="catBoard">Board Game</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appYunnoriTitle">Yunnori</h3>
+                        <p class="card-desc" data-i18n="appYunnoriDesc">Korea's beloved traditional board game. Throw four wooden Yut sticks, take diagonal shortcuts, stack chips, and outplay rivals.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Puluc -->
+                <a href="puluc/index.html" class="app-card" data-category="board">
+                    <div class="card-media card-media--banner">
+                        <img src="puluc/images/feature.webp" alt="Puluc preview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill" data-i18n="catBoard">Board Game</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appPulucTitle">Puluc</h3>
+                        <p class="card-desc" data-i18n="appPulucDesc">An ancient Mayan running-fight board game blending luck and tactics, playable against smart AI, hot-seat, or online.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Seega -->
+                <a href="seega/index.html" class="app-card" data-category="board">
+                    <div class="card-media card-media--portrait">
+                        <img class="media-backdrop" src="seega/images/screen1.webp" alt="" aria-hidden="true" loading="lazy">
+                        <img class="media-foreground" src="seega/images/screen1.webp" alt="Seega preview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill" data-i18n="catBoard">Board Game</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appSeegaTitle">Seega: Ancient Strategy</h3>
+                        <p class="card-desc" data-i18n="appSeegaDesc">An ancient Egyptian tactical board game combining the clarity of checkers with deep positioning and capture strategy.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Cards Golf -->
+                <a href="cards_golf/index.html" class="app-card" data-category="cards-dice">
+                    <div class="card-media card-media--portrait">
+                        <img class="media-backdrop" src="cards_golf/images/screen1.webp" alt="" aria-hidden="true" loading="lazy">
+                        <img class="media-foreground" src="cards_golf/images/screen1.webp" alt="Cards Golf preview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill cat-pill--gold" data-i18n="catCardsDice">Cards &amp; Dice</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appCardsGolfTitle">Cards Golf</h3>
+                        <p class="card-desc" data-i18n="appCardsGolfDesc">A crisp collection of classic card games including Six-Card Golf, Four-Card Golf, and Scat (31) — aim for the lowest score.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- Dice Games -->
+                <a href="dice_games/index.html" class="app-card" data-category="cards-dice">
+                    <div class="card-media card-media--portrait">
+                        <img class="media-backdrop" src="dice_games/images/screen1.webp" alt="" aria-hidden="true" loading="lazy">
+                        <img class="media-foreground" src="dice_games/images/screen1.webp" alt="Dice Games Collection preview" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill cat-pill--gold" data-i18n="catCardsDice">Cards &amp; Dice</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appDiceTitle">Dice Games Collection</h3>
+                        <p class="card-desc" data-i18n="appDiceDesc">Four classic dice games in one app: General (Yahtzee-style), Thousand, Dice Dodge, and Pig — solo vs AI or multiplayer.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- μBarometer -->
+                <a href="mubarometer/index_en.html" data-href-en="mubarometer/index_en.html" data-href-uk="mubarometer/index_uk.html" class="app-card" data-category="utility">
+                    <div class="card-media card-media--utility">
+                        <div class="utility-icon-wrap">
+                            <img src="logos/mubarometer.png" alt="μBarometer icon" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill" data-i18n="catUtility">Utility</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appBarometerTitle">μBarometer</h3>
+                        <p class="card-desc" data-i18n="appBarometerDesc">A compact, elegant atmospheric pressure monitor with altitude indicator, pressure charts, home screen widgets, and alerts.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+
+                <!-- MK-61 -->
+                <a href="pmk/pmk.html" class="app-card" data-category="utility">
+                    <div class="card-media card-media--utility">
+                        <div class="utility-icon-wrap">
+                            <img src="logos/mk61.png" alt="MK-61 icon" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="cat-pill" data-i18n="catUtility">Utility</span>
+                        </div>
+                        <h3 class="card-title" data-i18n="appMk61Title">MK-61 Emulator</h3>
+                        <p class="card-desc" data-i18n="appMk61Desc">Microcode-accurate emulator of the legendary 1980s programmable calculator, complete with state saving and program archive.</p>
+                        <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Classic / Archive Section -->
+    <section class="archive-section" id="archive">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title" data-i18n="archiveHeading">Classic &amp; Archive Games</h2>
+                    <p class="section-subtitle" data-i18n="archiveSubheading">Earlier puzzles and logic games from the XBASoft collection.</p>
+                </div>
+            </div>
+
+            <div class="archive-grid">
+                <a href="filler_en.html" class="archive-tile">
+                    <img class="archive-icon" src="logos/filler.png" alt="Filler Classic" loading="lazy">
+                    <div class="archive-info">
+                        <h4 data-i18n="archFillerTitle">Filler Classic</h4>
+                        <p data-i18n="archFillerDesc">Flood-fill color territory puzzle against AI or a friend.</p>
+                    </div>
+                </a>
+
+                <a href="master_mind_en.html" class="archive-tile">
+                    <img class="archive-icon" src="logos/mastermind.png" alt="Mastermind" loading="lazy">
+                    <div class="archive-info">
+                        <h4 data-i18n="archMastermindTitle">Mastermind</h4>
+                        <p data-i18n="archMastermindDesc">Classic Bulls &amp; Cows code-breaking logic game with daily challenges.</p>
+                    </div>
+                </a>
+
+                <a href="kono5_en.html" class="archive-tile">
+                    <img class="archive-icon" src="logos/kono5.png" alt="Five Field Kono" loading="lazy">
+                    <div class="archive-info">
+                        <h4 data-i18n="archKonoTitle">Five Field Kono</h4>
+                        <p data-i18n="archKonoDesc">Korean abstract strategy game of diagonal moves and piece-swapping.</p>
+                    </div>
+                </a>
+
+                <a href="was_en.html" class="archive-tile">
+                    <img class="archive-icon" src="logos/was.png" alt="Wolf and Sheep" loading="lazy">
+                    <div class="archive-info">
+                        <h4 data-i18n="archWasTitle">Wolf and Sheep</h4>
+                        <p data-i18n="archWasDesc">Asymmetric 9×9 board logic duel — outsmart the wolf or break through.</p>
+                    </div>
+                </a>
+
+                <a href="sumoku_en.html" class="archive-tile">
+                    <img class="archive-icon" src="logos/sumoku.png" alt="Sumoku" loading="lazy">
+                    <div class="archive-info">
+                        <h4 data-i18n="archSumokuTitle">Sumoku</h4>
+                        <p data-i18n="archSumokuDesc">Crossword-style number and color tile puzzle built around multiples.</p>
+                    </div>
+                </a>
+
+                <a href="words_pyramid_en.html" class="archive-tile">
+                    <img class="archive-icon" src="logos/words_pyramid.png" alt="Words Pyramid" loading="lazy">
+                    <div class="archive-info">
+                        <h4 data-i18n="archPyramidTitle">Words Pyramid</h4>
+                        <p data-i18n="archPyramidDesc">Unravel 8 descending words from 10 letters down to 3 in minimal moves.</p>
+                    </div>
+                </a>
+
+                <a href="word_lines_en.html" data-href-en="word_lines_en.html" data-href-uk="word_lines_ua.html" class="archive-tile">
+                    <div class="archive-icon archive-icon--monogram" aria-hidden="true">W</div>
+                    <div class="archive-info">
+                        <h4 data-i18n="archWordLinesTitle">Lines of Words</h4>
+                        <p data-i18n="archWordLinesDesc">Fast-paced word-building puzzle game for vocabulary fans.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-accent" aria-hidden="true"></div>
+        <div class="footer-content">
+            <p data-i18n="footerCopyright">&copy; 2026 XBASoft. All rights reserved.</p>
+            <p data-i18n="footerDev">Developed by Vadym Khokhlov in Ukraine</p>
+            <div class="footer-links">
+                <a href="xbasoft_privacy_policy.html" data-href-en="xbasoft_privacy_policy.html" data-href-uk="xbasoft_privacy_policy_ua.html" data-i18n="privacyPolicy">Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script>
+    const SUPPORTED_LANGS = ['en', 'uk'];
+
+    function applyTranslations(lang) {
+        const trans = window.translations && window.translations[lang];
+        if (!trans) return;
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+            const key = el.getAttribute('data-i18n');
+            if (trans[key]) {
+                el.textContent = trans[key];
+            }
+        });
+
+        document.querySelectorAll('[data-i18n-alt]').forEach(el => {
+            const key = el.getAttribute('data-i18n-alt');
+            if (trans[key]) {
+                el.setAttribute('alt', trans[key]);
+            }
+        });
+
+        // Update localized links (e.g. legacy EN/UK pages)
+        document.querySelectorAll('[data-href-en]').forEach(el => {
+            const targetHref = el.getAttribute(`data-href-${lang}`) || el.getAttribute('data-href-en');
+            if (targetHref) {
+                el.setAttribute('href', targetHref);
+            }
+        });
+
+        if (trans.pageTitle) {
+            document.title = trans.pageTitle;
+        }
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc && trans.metaDesc) {
+            metaDesc.setAttribute('content', trans.metaDesc);
+        }
+
+        document.documentElement.lang = lang;
+
+        document.querySelectorAll('.lang-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.getAttribute('data-lang') === lang);
+        });
+
+        try {
+            localStorage.setItem('preferredLang', lang);
+        } catch (e) {
+            // Ignore storage errors in restricted contexts
+        }
+    }
+
+    function setLanguage(lang) {
+        const targetLang = SUPPORTED_LANGS.includes(lang) ? lang : 'en';
+        if (window.translations && window.translations[targetLang]) {
+            applyTranslations(targetLang);
+            return;
+        }
+
+        const script = document.createElement('script');
+        script.src = `locales/${targetLang}.js`;
+        script.onload = () => applyTranslations(targetLang);
+        script.onerror = () => {
+            console.error(`Error loading language: ${targetLang}`);
+            if (targetLang !== 'en') setLanguage('en');
+        };
+        document.head.appendChild(script);
+    }
+
+    function detectInitialLanguage() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const langParam = (urlParams.get('lang') || '').toLowerCase();
+        if (SUPPORTED_LANGS.includes(langParam)) return langParam;
+
+        try {
+            const savedLang = (localStorage.getItem('preferredLang') || '').toLowerCase();
+            if (SUPPORTED_LANGS.includes(savedLang)) return savedLang;
+        } catch (e) {
+            // Ignore storage errors
+        }
+
+        const browserLangs = navigator.languages && navigator.languages.length
+            ? navigator.languages
+            : [navigator.language || navigator.userLanguage || 'en'];
+
+        for (const locale of browserLangs) {
+            const code = String(locale).toLowerCase().split('-')[0];
+            if (SUPPORTED_LANGS.includes(code)) return code;
+        }
+
+        return 'en';
+    }
+
+    function initFilters() {
+        const buttons = document.querySelectorAll('.filter-btn');
+        const cards = document.querySelectorAll('#appsGrid .app-card');
+
+        buttons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const filter = btn.getAttribute('data-filter');
+
+                buttons.forEach(b => {
+                    const isActive = b === btn;
+                    b.classList.toggle('active', isActive);
+                    b.setAttribute('aria-pressed', String(isActive));
+                });
+
+                cards.forEach(card => {
+                    const category = card.getAttribute('data-category');
+                    const visible = filter === 'all' || category === filter;
+                    card.classList.toggle('hidden', !visible);
+                });
+            });
+        });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        setLanguage(detectInitialLanguage());
+        initFilters();
+    });
+</script>
+
+</body>
 </html>
