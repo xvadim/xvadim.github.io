@@ -134,6 +134,56 @@
             color: var(--text-secondary);
         }
 
+        .home-link {
+            position: absolute;
+            top: 1rem;
+            inset-inline-start: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--surface-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .home-link:hover {
+            background: var(--surface-color);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 600px) {
+            .home-link {
+                position: static;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .more-apps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(209, 200, 143, 0.35);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .more-apps-link:hover {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
         .store-links {
             display: flex;
             gap: 1rem;
@@ -421,6 +471,7 @@
 <body>
 
 <header>
+    <a href="../index.html" class="home-link">&larr; XBASoft</a>
     <div class="lang-switcher">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
         <button class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">🇰🇷 KO</button>
@@ -433,7 +484,7 @@
     <section class="hero">
         <div class="hero-content">
             <h2 data-i18n="heroTitle">Yunnori — Korean Ludo Game</h2>
-            <p data-i18n="heroDesc">Yunnori (윷놀이) is Korea’s beloved traditional board game...</p>
+            <p data-i18n="heroDesc">Yunnori (윷놀이) is Korea’s beloved traditional board game dating back to the Three Kingdoms period, classically played during Seollal and Chuseok. Easy to learn for fans of Ludo and Pachisi, yet deeply tactical: throw four wooden Yut sticks, race your 4 chips (mal) around the 29-station board, take diagonal shortcuts, and capture rivals to win!</p>
 
             <div class="store-links">
                 <a href="https://play.google.com/store/apps/details?id=org.xbasoft.yunnori" class="store-badge google-play" target="_blank" rel="noopener noreferrer">
@@ -448,6 +499,7 @@
                     </svg>
                 </a>
             </div>
+            <a href="../index.html" class="more-apps-link" data-i18n="moreApps">More apps by XBASoft &rarr;</a>
         </div>
 
         <div class="hero-media">
@@ -582,6 +634,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        if (/Windows/i.test(navigator.userAgent)) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.textContent = btn.getAttribute('data-lang').toUpperCase();
+            });
+        }
         const urlParams = new URLSearchParams(window.location.search);
         const langParam = urlParams.get('lang');
         const savedLang = localStorage.getItem('preferredLang');

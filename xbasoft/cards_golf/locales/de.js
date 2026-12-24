@@ -19,8 +19,9 @@ window.translations.de = {
     "descGolf4": "Four Cards Golf ist eine anspruchsvolle Variante, bei der Sie nicht alle Ihre Karten sehen können und sich ihre Werte merken müssen, um die besten Paare zu bilden und Ihre Punktzahl zu minimieren.",
     "descScat": "Scat, auch bekannt als 31, ist ein klassisches Spiel, bei dem das Ziel darin besteht, eine Hand mit einem Gesamtwert von 31 oder so nah wie möglich an 31 in einer einzigen Farbe zu haben.",
     "screenshotsTitle": "Screenshots",
-    "footerCopyright": "© 2026 XBASoft. All rights reserved.",
+    "footerCopyright": "© 2026 XBASoft. Alle Rechte vorbehalten.",
     "footerDev": "Entwickelt von Vadym Khokhlov",
     "privacyPolicy": "Datenschutzrichtlinie",
-    "termsConditions": "AGB & Bedingungen"
+    "termsConditions": "AGB",
+    "moreApps": "Weitere Apps von XBASoft →"
 };

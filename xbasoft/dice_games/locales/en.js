@@ -1,7 +1,7 @@
 window.translations = window.translations || {};
 window.translations.en = {
     "appTitle": "Dice Games Collection",
-    "heroTitle": "The Ultimate Dice Games Collection for Your Phone",
+    "heroTitle": "Four Classic Dice Games in One App",
     "heroDesc": "Enjoy four classic dice games in one app. Play General (Yahtzee style), Thousand, Dice Dodge, and Pig. Challenge yourself against smart AI or play with friends online and locally.",
     "coreFeatures": "Core Features",
     "featGamesTitle": "4 Games in 1",
@@ -13,8 +13,8 @@ window.translations.en = {
     "featModesTitle": "Flexible Game Modes",
     "featModesDesc": "From casual push-your-luck to deep tactical board games, there's a game for every mood.",
     "aboutTitle": "About the Games",
-    "aboutPara1": "This collection brings together the best dice games, offering a perfect mix of luck and strategy. Whether you want a quick game of Pig or a deep tactical match in Thousand, we have it all.",
-    "aboutPara2": "Our app is designed for smooth gameplay with a clean interface. Play solo to sharpen your skills or join our online community to prove you are the dice master.",
+    "aboutPara1": "Four classic dice games combining luck and strategy — from quick rounds of Pig to tactical matches in Thousand.",
+    "aboutPara2": "Clean interface and responsive gameplay. Play solo against AI or compete with other players online.",
     "descGeneral": "General (Yahtzee style) is a classic game where you roll five dice to make specific combinations and score the highest points.",
     "descThousand": "Thousand is a strategic risk-taking game. Roll dice to collect points, but be careful—if you don't score, you lose your turn's progress!",
     "descDiceDodge": "Dice Dodge is a unique tactical board game where you use dice to move your pieces and outsmart your opponent.",
@@ -23,5 +23,6 @@ window.translations.en = {
     "footerCopyright": "© 2026 XBASoft. All rights reserved.",
     "footerDev": "Developed by Vadym Khokhlov",
     "privacyPolicy": "Privacy Policy",
-    "termsConditions": "Terms & Conditions"
+    "termsConditions": "Terms & Conditions",
+    "moreApps": "More apps by XBASoft →"
 };

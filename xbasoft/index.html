@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="WlTn-FcyUh22JbNYOQmbTVUpV8SsZ1Hf2-vBns50QZw">
     <title>XBASoft — Small, Thoughtful Apps &amp; Classic Board Games</title>
-    <meta name="description" content="Discover timeless strategy board games, card and dice classics, and lightweight mobile utilities crafted in Ukraine by XBASoft.">
+    <meta name="description" content="Classic strategy board games, card and dice games, and lightweight mobile utilities made in Ukraine by XBASoft.">
     <meta name="author" content="Vadym Khokhlov">
     <link rel="canonical" href="https://xvadim.github.io/xbasoft/">
 
@@ -779,9 +779,9 @@
                     <span class="ua-dot" aria-hidden="true"></span>
                     <span data-i18n="heroBadge">Crafted in Ukraine</span>
                 </div>
-                <h1 data-i18n="heroTitle">Small, thoughtful apps &amp; timeless board games</h1>
+                <h1 data-i18n="heroTitle">Small, thoughtful apps &amp; classic board games</h1>
                 <p data-i18n="heroDesc1">XBASoft is an independent studio building clean, lightweight mobile games and practical utilities. We bring ancient strategy board games from around the world — alongside classic card, dice, and everyday tools — to modern smartphones.</p>
-                <p data-i18n="heroDesc2">Simple to pick up, rewarding to master, and built with care for players who appreciate craft over clutter.</p>
+                <p data-i18n="heroDesc2">Easy to pick up, rewarding to master, and free of clutter.</p>
 
                 <div class="hero-actions">
                     <a href="#apps" class="btn btn-primary" data-i18n="heroCtaPrimary">Explore Apps</a>
@@ -828,7 +828,7 @@
                             <span class="cat-pill" data-i18n="catBoard">Board Game</span>
                         </div>
                         <h3 class="card-title" data-i18n="appMancalaTitle">Mancala Games</h3>
-                        <p class="card-desc" data-i18n="appMancalaDesc">Play Kalah, Oware, Congkak, and Turkish Mangala — timeless seed-sowing strategy games with AI and online multiplayer.</p>
+                        <p class="card-desc" data-i18n="appMancalaDesc">Play Kalah, Oware, Congkak, and Turkish Mangala — classic seed-sowing strategy games with AI and online multiplayer.</p>
                         <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
                     </div>
                 </a>
@@ -858,7 +858,7 @@
                             <span class="cat-pill" data-i18n="catBoard">Board Game</span>
                         </div>
                         <h3 class="card-title" data-i18n="appPulucTitle">Puluc</h3>
-                        <p class="card-desc" data-i18n="appPulucDesc">An ancient Mayan running-fight board game blending luck and tactics, playable against smart AI, hot-seat, or online.</p>
+                        <p class="card-desc" data-i18n="appPulucDesc">An ancient Mayan running-fight board game blending luck and tactics, playable against AI, hot-seat, or online.</p>
                         <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
                     </div>
                 </a>
@@ -890,7 +890,7 @@
                             <span class="cat-pill cat-pill--gold" data-i18n="catCardsDice">Cards &amp; Dice</span>
                         </div>
                         <h3 class="card-title" data-i18n="appCardsGolfTitle">Cards Golf</h3>
-                        <p class="card-desc" data-i18n="appCardsGolfDesc">A crisp collection of classic card games including Six-Card Golf, Four-Card Golf, and Scat (31) — aim for the lowest score.</p>
+                        <p class="card-desc" data-i18n="appCardsGolfDesc">Classic card games in one app: Six-Card Golf, Four-Card Golf, and Scat (31) — aim for the lowest score.</p>
                         <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
                     </div>
                 </a>
@@ -923,7 +923,7 @@
                             <span class="cat-pill" data-i18n="catUtility">Utility</span>
                         </div>
                         <h3 class="card-title" data-i18n="appBarometerTitle">μBarometer</h3>
-                        <p class="card-desc" data-i18n="appBarometerDesc">A compact, elegant atmospheric pressure monitor with altitude indicator, pressure charts, home screen widgets, and alerts.</p>
+                        <p class="card-desc" data-i18n="appBarometerDesc">A compact atmospheric pressure monitor with altitude indicator, pressure charts, home screen widgets, and alerts.</p>
                         <span class="card-link-hint"><span data-i18n="openApp">Learn more</span> &rarr;</span>
                     </div>
                 </a>
@@ -1147,6 +1147,11 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+        if (/Windows/i.test(navigator.userAgent)) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.textContent = btn.getAttribute('data-lang').toUpperCase();
+            });
+        }
         setLanguage(detectInitialLanguage());
         initFilters();
     });

@@ -182,6 +182,56 @@
             color: var(--text-secondary);
         }
 
+        .home-link {
+            position: absolute;
+            top: 1rem;
+            inset-inline-start: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--surface-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .home-link:hover {
+            background: var(--surface-color);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 600px) {
+            .home-link {
+                position: static;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .more-apps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(209, 200, 143, 0.35);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .more-apps-link:hover {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
         .store-links {
             display: flex;
             gap: 1rem;
@@ -447,6 +497,7 @@
 <body>
 
 <header>
+    <a href="../index.html" class="home-link">&larr; XBASoft</a>
     <div class="lang-switcher">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
         <button class="lang-btn" data-lang="ar" onclick="setLanguage('ar')">🇸🇦 AR</button>
@@ -461,7 +512,7 @@
     <section class="hero">
         <div class="hero-content">
             <h2 data-i18n="heroTitle">Master the Ancient Egyptian Game of Seega</h2>
-            <p data-i18n="heroDesc">Experience the timeless challenge of Seega, an ancient Egyptian board game that blends the simplicity of checkers with deep tactical strategy. Master the art of positioning and capture in fast-paced matches.</p>
+            <p data-i18n="heroDesc">Seega is an ancient Egyptian board game that blends the simplicity of checkers with deep tactical play. Position carefully and trap enemy pieces in fast-paced matches.</p>
             
             <div class="store-links">
                 <a href="https://play.google.com/store/apps/details?id=org.xbasoft.seega" class="store-badge google-play" target="_blank">
@@ -471,6 +522,7 @@
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
                 </a>
             </div>
+            <a href="../index.html" class="more-apps-link" data-i18n="moreApps">More apps by XBASoft &rarr;</a>
         </div>
 
         <div class="hero-media">
@@ -491,7 +543,7 @@
             <div class="features-grid">
                 <div class="feature-card">
                     <h4 data-i18n="featAncientTitle">Ancient Heritage</h4>
-                    <p data-i18n="featAncientDesc">Discover one of the oldest known board games, originating from ancient Egypt.</p>
+                    <p data-i18n="featAncientDesc">One of the oldest known board games, originating in ancient Egypt.</p>
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featCaptureTitle">Unique Capture</h4>
@@ -503,11 +555,11 @@
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featStrategyTitle">Strategic Depth</h4>
-                    <p data-i18n="featStrategyDesc">Reward tactical thinking and foresight in this relaxing yet mentally stimulating experience.</p>
+                    <p data-i18n="featStrategyDesc">Success depends on positioning, traps, and thinking a few moves ahead.</p>
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featQuickTitle">Quick Matches</h4>
-                    <p data-i18n="featQuickDesc">Designed for fast matches that fit perfectly into your daily routine.</p>
+                    <p data-i18n="featQuickDesc">Quick matches that are easy to play on a short break.</p>
                 </div>
             </div>
         </div>
@@ -517,7 +569,7 @@
         <h3 data-i18n="aboutTitle">About the Game</h3>
         <p data-i18n="aboutPara1">Seega is an ancient Egyptian board game, similar to checkers and Alquerque, that has been played for centuries. Unlike many other games, Seega doesn't start with pieces on the board; instead, players take turns placing their pieces in a strategic deployment phase.</p>
         <p data-i18n="aboutPara2">Once the board is nearly full, the movement phase begins. You capture your opponent's pieces by surrounding them on two opposite sides. It's a game of positioning, traps, and tactical maneuvers.</p>
-        <p data-i18n="aboutPara3">Our version brings this historical treasure to your mobile device with beautiful graphics, smooth animations, and a global multiplayer community. Perfect for fans of strategy and history alike.</p>
+        <p data-i18n="aboutPara3">This version pairs clean graphics and smooth animations with online multiplayer against players worldwide.</p>
     </section>
 
     <section class="slider-section">
@@ -602,12 +654,27 @@
         }
     }
 
-    // Initialize from local storage or browser language
+    // Initialize from query parameter, local storage, or browser language
     window.addEventListener('DOMContentLoaded', () => {
+        if (/Windows/i.test(navigator.userAgent)) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.textContent = btn.getAttribute('data-lang').toUpperCase();
+            });
+        }
+        const urlParams = new URLSearchParams(window.location.search);
+        const langParam = urlParams.get('lang');
         const savedLang = localStorage.getItem('preferredLang');
         const browserLang = navigator.language.split('-')[0];
         const supported = ['en', 'ar', 'de', 'fr', 'uk'];
-        const initialLang = savedLang || (supported.includes(browserLang) ? browserLang : 'en');
+
+        let initialLang = 'en';
+        if (supported.includes(langParam)) {
+            initialLang = langParam;
+        } else if (savedLang && supported.includes(savedLang)) {
+            initialLang = savedLang;
+        } else if (supported.includes(browserLang)) {
+            initialLang = browserLang;
+        }
         setLanguage(initialLang);
     });
 

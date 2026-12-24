@@ -7,7 +7,7 @@ window.translations.id = {
     "featVariantsTitle": "Berbagai Varian",
     "featVariantsDesc": "Mainkan Kalah, Oware, Congkak, bahkan Mangala Turki.",
     "featMultiTitle": "Multiplayer",
-    "featMultiDesc": "Mainkan offline with teman atau online multiplayer dengan pemain di seluruh dunia.",
+    "featMultiDesc": "Mainkan offline dengan teman atau online multiplayer dengan pemain di seluruh dunia.",
     "featAITitle": "AI yang Kuat",
     "featAIDesc": "Tantang lawan AI cerdas dengan berbagai tingkat kesulitan.",
     "featClassicTitle": "Pengalaman Klasik",
@@ -26,5 +26,6 @@ window.translations.id = {
     "footerCopyright": "© 2026 XBASoft. Hak cipta dilindungi undang-undang.",
     "footerDev": "Dikembangkan oleh Vadym Khokhlov",
     "privacyPolicy": "Kebijakan Privasi",
-    "termsConditions": "Syarat & Ketentuan"
+    "termsConditions": "Syarat & Ketentuan",
+    "moreApps": "Aplikasi lain dari XBASoft →"
 };

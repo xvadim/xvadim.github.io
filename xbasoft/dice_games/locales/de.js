@@ -20,8 +20,9 @@ window.translations.de = {
     "descDiceDodge": "Dice Dodge ist ein einzigartiges taktisches Brettspiel, bei dem Sie Würfel verwenden, um Ihre Spielfiguren zu bewegen und Ihren Gegner zu überlisten.",
     "descPig": "Pig ist ein einfaches und fesselndes Glücksspiel. Würfeln Sie, um Punkte zu sammeln, aber wenn Sie eine 1 würfeln, verlieren Sie alles für diesen Zug!",
     "screenshotsTitle": "Screenshots",
-    "footerCopyright": "© 2026 XBASoft. All rights reserved.",
+    "footerCopyright": "© 2026 XBASoft. Alle Rechte vorbehalten.",
     "footerDev": "Entwickelt von Vadym Khokhlov",
     "privacyPolicy": "Datenschutzerklärung",
-    "termsConditions": "Allgemeine Geschäftsbedingungen"
+    "termsConditions": "Allgemeine Geschäftsbedingungen",
+    "moreApps": "Weitere Apps von XBASoft →"
 };

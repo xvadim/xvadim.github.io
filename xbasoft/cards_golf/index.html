@@ -171,6 +171,56 @@
             color: var(--text-secondary);
         }
 
+        .home-link {
+            position: absolute;
+            top: 1rem;
+            inset-inline-start: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--surface-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .home-link:hover {
+            background: var(--surface-color);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 600px) {
+            .home-link {
+                position: static;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .more-apps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(209, 200, 143, 0.35);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .more-apps-link:hover {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
         .store-links {
             display: flex;
             gap: 1rem;
@@ -458,6 +508,7 @@
 <body>
 
 <header>
+    <a href="../index.html" class="home-link">&larr; XBASoft</a>
     <div class="lang-switcher">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
         <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">🇩🇪 DE</button>
@@ -471,7 +522,7 @@
     <section class="hero">
         <div class="hero-content">
             <h2 data-i18n="heroTitle">Play the Best Golf Card Games on Your Phone</h2>
-            <p data-i18n="heroDesc">Experience the ultimate collection of card games. Whether you love the strategic Six Cards Golf, the challenging Four Cards Golf, or the classic Scat (31), this app has it all with beautiful graphics and smooth gameplay.</p>
+            <p data-i18n="heroDesc">Three classic card games in one app: Six Cards Golf, Four Cards Golf, and Scat (31) — clean graphics and responsive controls.</p>
             
             <div class="store-links">
                 <a href="https://play.google.com/store/details?id=org.xbasoft.cards_golf" class="store-badge google-play" target="_blank">
@@ -481,6 +532,7 @@
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
                 </a>
             </div>
+            <a href="../index.html" class="more-apps-link" data-i18n="moreApps">More apps by XBASoft &rarr;</a>
         </div>
 
         <div class="hero-media">
@@ -522,7 +574,7 @@
     <section class="description">
         <h3 data-i18n="aboutTitle">About the Games</h3>
         <p data-i18n="aboutPara1">This app brings together the most popular variations of the Golf card game family and the classic Scat (31). These games are perfect for fans of strategy, memory, and logic.</p>
-        <p data-i18n="aboutPara2">Whether you are playing solo against our smart AI or competing with real players online, you will enjoy the premium feel and intuitive controls designed for the best mobile experience.</p>
+        <p data-i18n="aboutPara2">Play solo against AI or compete with real players online, with straightforward controls built for mobile screens.</p>
         
         <div class="variants-grid">
             <div class="variant-item">
@@ -620,6 +672,11 @@
 
     // Initialize from local storage, query parameter, or browser language
     window.addEventListener('DOMContentLoaded', () => {
+        if (/Windows/i.test(navigator.userAgent)) {
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.textContent = btn.getAttribute('data-lang').toUpperCase();
+            });
+        }
         const urlParams = new URLSearchParams(window.location.search);
         const langParam = urlParams.get('lang');
         const savedLang = localStorage.getItem('preferredLangCardsGolf');

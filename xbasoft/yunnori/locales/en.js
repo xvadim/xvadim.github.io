@@ -20,5 +20,6 @@ window.translations.en = {
     "footerCopyright": "© 2026 XBASoft. All rights reserved.",
     "footerDev": "Developed by Vadym Khokhlov",
     "privacyPolicy": "Privacy Policy",
-    "termsConditions": "Terms & Conditions"
+    "termsConditions": "Terms & Conditions",
+    "moreApps": "More apps by XBASoft →"
 };

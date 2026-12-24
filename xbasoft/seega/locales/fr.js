@@ -11,7 +11,7 @@ window.translations.fr = {
     "featModesTitle": "Jouez n'importe où",
     "featModesDesc": "Défiez des niveaux de difficulté d'IA avancés ou affrontez des amis localement et en ligne.",
     "featStrategyTitle": "Profondeur Stratégique",
-    "featStrategyDesc": "Récompensez la pensée tactique et la prévoyance dans cette expérience relaxante mais stimulante mentalement.",
+    "featStrategyDesc": "La victoire repose sur le placement, les pièges et l'anticipation.",
     "featQuickTitle": "Matchs Rapides",
     "featQuickDesc": "Conçu pour des matchs rapides qui s'intègrent parfaitement à votre routine quotidienne.",
     "aboutTitle": "À propos du jeu",
@@ -22,5 +22,6 @@ window.translations.fr = {
     "footerCopyright": "© 2026 XBASoft. Tous droits réservés.",
     "footerDev": "Développé par Vadym Khokhlov",
     "privacyPolicy": "Politique de confidentialité",
-    "termsConditions": "Conditions générales"
+    "termsConditions": "Conditions générales",
+    "moreApps": "Plus d’applications XBASoft →"
 };

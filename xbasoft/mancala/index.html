@@ -173,6 +173,56 @@
             color: var(--text-secondary);
         }
 
+        .home-link {
+            position: absolute;
+            top: 1rem;
+            inset-inline-start: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--text-primary);
+            border: 1px solid var(--surface-color);
+            padding: 0.4rem 0.85rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: background 0.2s, border-color 0.2s, color 0.2s;
+        }
+
+        .home-link:hover {
+            background: var(--surface-color);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        @media (max-width: 600px) {
+            .home-link {
+                position: static;
+                margin-bottom: 0.75rem;
+            }
+        }
+
+        .more-apps-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            color: var(--accent-secondary);
+            text-decoration: none;
+            font-size: 0.98rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(209, 200, 143, 0.35);
+            padding-bottom: 2px;
+            transition: color 0.2s, border-color 0.2s;
+            margin-bottom: 1rem;
+        }
+
+        .more-apps-link:hover {
+            color: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
         .store-links {
             display: flex;
             gap: 1rem;
@@ -460,6 +510,7 @@
 <body>
 
 <header>
+    <a href="../index.html" class="home-link">&larr; XBASoft</a>
     <div class="lang-switcher">
         <button class="lang-btn active" data-lang="en" onclick="setLanguage('en')">🇺🇸 EN</button>
         <button class="lang-btn" data-lang="de" onclick="setLanguage('de')">🇩🇪 DE</button>
@@ -475,7 +526,7 @@
     <section class="hero">
         <div class="hero-content">
             <h2 data-i18n="heroTitle">Play the oldest board game on your phone</h2>
-            <p data-i18n="heroDesc">Experience the timeless strategy of Mancala. Whether you call it Kalah, Oware, or Congkak, this classic game is now available at your fingertips with beautiful graphics and smooth gameplay.</p>
+            <p data-i18n="heroDesc">Kalah, Oware, Congkak, and Turkish Mangala — four classic board games in one app, with clean graphics and responsive controls.</p>
             
             <div class="store-links">
                 <a href="https://play.google.com/store/details?id=org.xbasoft.mancala" class="store-badge google-play" target="_blank">
@@ -485,6 +536,7 @@
                     <img src="https://developer.apple.com/assets/elements/badges/download-on-the-app-store.svg" alt="Download on the App Store">
                 </a>
             </div>
+            <a href="../index.html" class="more-apps-link" data-i18n="moreApps">More apps by XBASoft &rarr;</a>
         </div>
 
         <div class="hero-media">
@@ -505,23 +557,23 @@
             <div class="features-grid">
                 <div class="feature-card">
                     <h4 data-i18n="featVariantsTitle">Multiple Variants</h4>
-                    <p data-i18n="featVariantsDesc">Play Kalah, Oware, Congkak, and even Turkish Mangala.</p>
+                    <p data-i18n="featVariantsDesc">Four classic variants in one place: Kalah, Oware, Congkak, and Turkish Mangala.</p>
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featMultiTitle">Multiplayer</h4>
-                    <p data-i18n="featMultiDesc">Play offline with a friend next to you or online multiplayer with players worldwide.</p>
+                    <p data-i18n="featMultiDesc">Play pass-and-play with a friend next to you, or match with players online.</p>
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featAITitle">Strong AI</h4>
-                    <p data-i18n="featAIDesc">Challenge smart AI opponents with different difficulty levels to sharpen your skills.</p>
+                    <p data-i18n="featAIDesc">Pick an AI difficulty level that fits you, from casual games to tough matches.</p>
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featClassicTitle">Classic Experience</h4>
-                    <p data-i18n="featClassicDesc">Enjoy a traditional board game feel with realistic graphics and tactile feedback.</p>
+                    <p data-i18n="featClassicDesc">A traditional wooden board feel with realistic visuals and subtle haptic feedback.</p>
                 </div>
                 <div class="feature-card">
                     <h4 data-i18n="featSmoothTitle">Smooth Controls</h4>
-                    <p data-i18n="featSmoothDesc">Simple, intuitive controls designed perfectly for mobile screens.</p>
+                    <p data-i18n="featSmoothDesc">Straightforward touch controls built for mobile screens.</p>
                 </div>
             </div>
         </div>
@@ -530,7 +582,7 @@
     <section class="description">
         <h3 data-i18n="aboutTitle">About the Game</h3>
         <p data-i18n="aboutPara1">The mancala games are a family of two-player turn-based strategy board games played with small stones, beans, or seeds and rows of holes or pits. The objective is usually to capture all or some set of the opponent's pieces.</p>
-        <p data-i18n="aboutPara2">This implementation brings the world's oldest strategy games to the modern era. Whether you are a fan of the Western Kalah, the African Oware, or the Southeast Asian Congkak, you will find your favorite variant here.</p>
+        <p data-i18n="aboutPara2">This app brings together four well-known versions of the game: Western Kalah, West African Oware, Southeast Asian Congkak, and Turkish Mangala.</p>
         
         <div class="variants-grid">
             <div class="variant-item">
@@ -551,7 +603,7 @@
             </div>
         </div>
 
-        <p data-i18n="aboutPara3">Perfect for fans of strategy and logic games, Mancala helps you train your strategy skills while enjoying a relaxing yet challenging experience.</p>
+        <p data-i18n="aboutPara3">Matches are quick to play, yet reward careful counting and planning ahead.</p>
     </section>
 
     <section class="slider-section">

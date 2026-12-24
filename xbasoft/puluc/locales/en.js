@@ -10,14 +10,15 @@ window.translations.en = {
     "modesDesc": "The game has three modes:<br>• Ants army (🐜🐜) - chips move only forward;<br>• Small ant (🐜) - chips reverse direction after a capture, returning to their own home row;<br>• Scorpion (🦂) - chips can also move backward to capture an opponent.",
     "aiBotsTitle": "AI Bots",
     "aiBot1Name": "Kukulkan",
-    "aiBot1Desc": "<a href=\"https://en.wikipedia.org/wiki/Kukulkan\">Kukulkan</a> is the serpent deity of Maya mythology.<br><br>This player tries to save own chips.",
+    "aiBot1Desc": "<a href=\"https://en.wikipedia.org/wiki/Kukulkan\">Kukulkan</a> is the serpent deity of Maya mythology.<br><br>This player tries to protect its own chips.",
     "aiBot2Name": "K'awiil",
-    "aiBot2Desc": "<a href=\"https://en.wikipedia.org/wiki/K%CA%BCawiil\">K'awiil</a> is a Maya deity identified with power, creation and lightning.<br><br>This player tries to capture the maximum of enemy chips.",
+    "aiBot2Desc": "<a href=\"https://en.wikipedia.org/wiki/K%CA%BCawiil\">K'awiil</a> is a Maya deity identified with power, creation and lightning.<br><br>This player tries to capture as many enemy chips as possible.",
     "aiBot3Name": "Yum Kaax",
-    "aiBot3Desc": "<a href=\"https://en.wikipedia.org/wiki/Yum_Kaax\">Yum Kaax</a> is a Yukatek Maya name for the god of the wild vegetation and guardian of its animals.<br><br>This player tries to capture the maximum of enemy chips and avoid dangerous steps.",
+    "aiBot3Desc": "<a href=\"https://en.wikipedia.org/wiki/Yum_Kaax\">Yum Kaax</a> is a Yukatek Maya name for the god of the wild vegetation and guardian of its animals.<br><br>This player tries to capture as many enemy chips as possible and avoid risky moves.",
     "screenshotsTitle": "Screenshots",
     "footerCopyright": "© 2026 XBASoft. All rights reserved.",
     "footerDev": "Developed by Vadym Khokhlov",
     "privacyPolicy": "Privacy Policy",
-    "termsConditions": "Terms & Conditions"
+    "termsConditions": "Terms & Conditions",
+    "moreApps": "More apps by XBASoft →"
 };

@@ -26,5 +26,6 @@ window.translations.de = {
     "footerCopyright": "© 2026 XBASoft. Alle Rechte vorbehalten.",
     "footerDev": "Entwickelt von Vadym Khokhlov",
     "privacyPolicy": "Datenschutz",
-    "termsConditions": "AGB"
+    "termsConditions": "AGB",
+    "moreApps": "Weitere Apps von XBASoft →"
 };

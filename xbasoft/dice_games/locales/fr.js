@@ -20,8 +20,9 @@ window.translations.fr = {
     "descDiceDodge": "Dice Dodge est un jeu de plateau tactique unique où vous utilisez des dés pour déplacer vos pièces et déjouer votre adversaire.",
     "descPig": "Le Cochon est un jeu de chance simple et addictif. Lancez un dé pour accumuler des points, mais si vous obtenez un 1, vous perdez tout pour ce tour !",
     "screenshotsTitle": "Captures d'écran",
-    "footerCopyright": "© 2026 XBASoft. All rights reserved.",
+    "footerCopyright": "© 2026 XBASoft. Tous droits réservés.",
     "footerDev": "Développé par Vadym Khokhlov",
     "privacyPolicy": "Politique de confidentialité",
-    "termsConditions": "Conditions générales"
+    "termsConditions": "Conditions générales",
+    "moreApps": "Plus d’applications XBASoft →"
 };

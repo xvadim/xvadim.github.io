@@ -20,5 +20,6 @@ window.translations.ko = {
     "footerCopyright": "© 2026 XBASoft. 모든 권리 보유.",
     "footerDev": "Vadym Khokhlov 개발",
     "privacyPolicy": "개인정보 보호정책",
-    "termsConditions": "이용 약관"
+    "termsConditions": "이용 약관",
+    "moreApps": "XBASoft의 다른 앱 보기 →"
 };

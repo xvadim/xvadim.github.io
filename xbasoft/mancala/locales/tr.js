@@ -21,10 +21,11 @@ window.translations.tr = {
     "descKalah": "En popüler Batı varyantı. Oyuncular tohumları saat yönünün tersine hareket ettirir.",
     "descOware": "Klasik bir Batı Afrika hesaplama oyunu. Amaç, rakibin kuyusundaki tohum sayısını tam olarak iki veya üçe getirerek tohumları ele geçirmektir.",
     "descCongkak": "Geleneksel bir Güneydoğu Asya varyantı. Son tohum boş olmayan bir kuyuya düştüğü sürece oyuncuların sıralarının devam ettiği benzersiz bir sisteme sahiptir.",
-    "descMangala": "Rakip taraftan tohum alma ve captures yapmak için tohumları ikiye katlama gibi benzersiz taktik unsurlar sunan geleneksel bir Türk varyantı.",
+    "descMangala": "Rakip taraftan tohum alma ve tohumları ikiye katlayarak ele geçirme gibi benzersiz taktik unsurlar sunan geleneksel bir Türk varyantı.",
     "screenshotsTitle": "Ekran Görüntüleri",
     "footerCopyright": "© 2026 XBASoft. Tüm hakları saklıdır.",
     "footerDev": "Vadym Khokhlov tarafından geliştirildi",
     "privacyPolicy": "Gizlilik Politikası",
-    "termsConditions": "Kullanım Şartları"
+    "termsConditions": "Kullanım Şartları",
+    "moreApps": "XBASoft’un diğer uygulamaları →"
 };

@@ -11,7 +11,7 @@ window.translations.ar = {
     "featModesTitle": "العب في أي مكان",
     "featModesDesc": "تحدَّ مستويات صعوبة الذكاء الاصطناعي المتقدمة أو نافس الأصدقاء محلياً وعبر الإنترنت.",
     "featStrategyTitle": "عمق استراتيجي",
-    "featStrategyDesc": "كافئ التفكير التكتيكي وبعد النظر في هذه التجربة المريحة والمحفزة ذهنياً.",
+    "featStrategyDesc": "يعتمد الفوز على التمركز الذكي والفخاخ والتفكير لبضع خطوات مسبقاً.",
     "featQuickTitle": "مباريات سريعة",
     "featQuickDesc": "مصممة للمباريات السريعة التي تناسب روتينك اليومي تماماً.",
     "aboutTitle": "عن اللعبة",
@@ -22,5 +22,6 @@ window.translations.ar = {
     "footerCopyright": "© 2026 XBASoft. جميع الحقوق محفوظة.",
     "footerDev": "تم التطوير بواسطة فاديم كوخلوف",
     "privacyPolicy": "سياسة الخصوصية",
-    "termsConditions": "الشروط والأحكام"
+    "termsConditions": "الشروط والأحكام",
+    "moreApps": "المزيد من تطبيقات XBASoft ←"
 };

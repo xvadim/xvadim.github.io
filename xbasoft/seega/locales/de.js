@@ -11,7 +11,7 @@ window.translations.de = {
     "featModesTitle": "Überall spielen",
     "featModesDesc": "Fordern Sie fortgeschrittene KI-Schwierigkeitsstufen heraus oder messen Sie sich lokal und online mit Freunden.",
     "featStrategyTitle": "Strategische Tiefe",
-    "featStrategyDesc": "Belohnen Sie taktisches Denken und Voraussicht in dieser entspannenden und zugleich geistig anregenden Erfahrung.",
+    "featStrategyDesc": "Erfolg hängt von guter Positionierung, Fallen und Vorausdenken ab.",
     "featQuickTitle": "Schnelle Partien",
     "featQuickDesc": "Entwickelt für schnelle Partien, die perfekt in Ihren Alltag passen.",
     "aboutTitle": "Über das Spiel",
@@ -22,5 +22,6 @@ window.translations.de = {
     "footerCopyright": "© 2026 XBASoft. Alle Rechte vorbehalten.",
     "footerDev": "Entwickelt von Vadym Khokhlov",
     "privacyPolicy": "Datenschutzrichtlinie",
-    "termsConditions": "Allgemeine Geschäftsbedingungen"
+    "termsConditions": "Allgemeine Geschäftsbedingungen",
+    "moreApps": "Weitere Apps von XBASoft →"
 };
