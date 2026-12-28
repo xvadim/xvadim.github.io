@@ -137,6 +137,76 @@
           <!-- Генерується скриптом -->
         </div>
       </section>
+
+      <!-- 6. Візуалізація бінарного пошуку (без тексту програми) -->
+      <section class="academic-section" aria-labelledby="bsearch-heading">
+        <div class="algo-section-head">
+          <h2 id="bsearch-heading" class="section-heading">Приклад O(log n): Бінарний пошук</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Складність: O(log n)</span>
+          </div>
+        </div>
+        <div class="academic-card">
+          <p class="algo-idea">
+            У відсортованому масиві алгоритм на кожному кроці порівнює шукане значення із середнім елементом
+            поточного діапазону <span class="code-inline">[L..R]</span> та відкидає ту половину, де елемент точно
+            відсутній. Якщо елемент знайдено, повертається його індекс, інакше — <span class="code-inline">-1</span>.
+          </p>
+
+          <div class="bsearch-toolbar">
+            <label class="bsearch-target-group" for="bsearch-target">
+              <span>Шукане значення:</span>
+              <input
+                type="number"
+                id="bsearch-target"
+                class="bsearch-target-input"
+                value="45"
+                aria-label="Шукане значення для бінарного пошуку"
+              >
+            </label>
+            <span class="bsearch-hint">Натисніть на будь-який елемент масиву або введіть довільне число</span>
+          </div>
+
+          <div class="viz-box">
+            <div class="viz-status-bar">
+              <p id="bsearch-message" class="viz-message"></p>
+              <div class="viz-metrics">
+                <span class="metric-pill">
+                  <span class="metric-pill-label">Порівнянь:</span>
+                  <span id="bsearch-comps">0</span>
+                </span>
+                <span class="metric-pill">
+                  <span class="metric-pill-label">Індекс:</span>
+                  <span id="bsearch-result">—</span>
+                </span>
+              </div>
+            </div>
+
+            <div id="bsearch-array" class="bsearch-array" role="list" aria-label="Відсортований масив для бінарного пошуку"></div>
+
+            <div class="viz-legend">
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-4)"></span>Середній елемент (M)
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-2)"></span>Знайдений елемент
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--border-strong); opacity: 0.45"></span>Відкинута частина
+              </span>
+            </div>
+          </div>
+
+          <div class="step-controls">
+            <div class="step-buttons">
+              <button type="button" id="bsearch-next" class="btn-academic btn-primary">Далі →</button>
+              <button type="button" id="bsearch-reset" class="btn-academic btn-secondary">Скинути</button>
+              <button type="button" id="bsearch-shuffle" class="btn-academic btn-secondary">Новий масив</button>
+            </div>
+            <span id="bsearch-progress" class="step-progress"></span>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="academic-footer">

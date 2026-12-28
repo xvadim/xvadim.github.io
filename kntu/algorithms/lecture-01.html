@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Лекція №1. Поняття алгоритму — Алгоритм Евкліда (НСД)</title>
+  <link rel="stylesheet" href="academic.css">
+  <link rel="stylesheet" href="lecture-01.css">
+</head>
+<body>
+  <div class="page-container">
+    <!-- Заголовок лекції та перемикач теми -->
+    <header class="lecture-header">
+      <div>
+        <a class="back-link" href="index.html">← Програма курсу</a>
+        <p class="lecture-meta">Курс «Алгоритми і структури даних» · Лекція №1</p>
+        <h1 class="lecture-title">Поняття алгоритму</h1>
+        <p class="lecture-subtitle">Формальний та неформальний опис алгоритму. Алгоритм Евкліда для пошуку НСД</p>
+      </div>
+      <button
+        type="button"
+        id="theme-toggle"
+        class="theme-toggle"
+        aria-label="Перемкнути тему оформлення"
+        aria-pressed="false"
+      >
+        <span id="theme-icon" aria-hidden="true"></span>
+        <span id="theme-label">Темна тема</span>
+      </button>
+    </header>
+
+    <main>
+      <!-- 1. Кілька слів про алгоритм -->
+      <section class="academic-section" aria-labelledby="concept-heading">
+        <h2 id="concept-heading" class="section-heading">Що таке алгоритм</h2>
+        <div class="summary-box">
+          <p>
+            <strong>Алгоритм</strong> — це точний, скінченний опис послідовності елементарних кроків переробки
+            вхідних даних для отримання шуканого результату. Слово походить від імені перського математика
+            Аль-Хорезмі (IX ст.), а для виконання алгоритму комп’ютером використовують формальні мови або графічні
+            блок-схеми.
+          </p>
+          <p>
+            Класичний алгоритм має задовольняти базові властивості, що гарантують його коректність і придатність
+            для розв’язання цілого класу однотипних задач:
+          </p>
+          <div class="properties-grid">
+            <div class="property-item">
+              <h3 class="property-title">Скінченність</h3>
+              <p class="property-desc">Алгоритм завжди завершується після скінченної кількості кроків.</p>
+            </div>
+            <div class="property-item">
+              <h3 class="property-title">Дискретність</h3>
+              <p class="property-desc">Процес розбивається на окремі послідовні елементарні кроки.</p>
+            </div>
+            <div class="property-item">
+              <h3 class="property-title">Визначеність</h3>
+              <p class="property-desc">Кожен крок чітко й однозначно заданий для будь-якої ситуації.</p>
+            </div>
+            <div class="property-item">
+              <h3 class="property-title">Масовість та ефективність</h3>
+              <p class="property-desc">Працює для всіх допустимих вхідних даних за допомогою простих операцій.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Візуалізація алгоритму Евкліда (пошук НСД) -->
+      <section class="academic-section" aria-labelledby="gcd-heading">
+        <div class="algo-section-head">
+          <h2 id="gcd-heading" class="section-heading">Алгоритм Евкліда — пошук найбільшого спільного дільника (НСД)</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Вхід: a &gt; 0, b &gt; 0</span>
+          </div>
+        </div>
+
+        <div class="academic-card">
+          <p class="algo-idea">
+            Одним із найдавніших відомих алгоритмів є алгоритм Евкліда для знаходження найбільшого спільного
+            дільника <span class="code-inline">НСД(a, b)</span> двох натуральних чисел. На кожному кроці від більшого
+            числа віднімається менше, доки обидва числа не стануть рівними:
+          </p>
+          <ul class="gcd-rules">
+            <li>якщо <span class="code-inline">a = b</span>, то <span class="code-inline">НСД(a, b) = a</span>;</li>
+            <li>якщо <span class="code-inline">a &gt; b</span>, замінюємо пару на <span class="code-inline">(a − b, b)</span>;</li>
+            <li>якщо <span class="code-inline">a &lt; b</span>, замінюємо пару на <span class="code-inline">(a, b − a)</span>.</li>
+          </ul>
+
+          <div class="gcd-inputs">
+            <div class="gcd-input-fields">
+              <label class="gcd-field" for="gcd-a">
+                <span class="math-inline">a</span> =
+                <input type="number" id="gcd-a" class="gcd-number-input" min="1" max="999" value="48">
+              </label>
+              <label class="gcd-field" for="gcd-b">
+                <span class="math-inline">b</span> =
+                <input type="number" id="gcd-b" class="gcd-number-input" min="1" max="999" value="18">
+              </label>
+            </div>
+          </div>
+
+          <div class="viz-box">
+            <div class="viz-status-bar">
+              <p id="gcd-message" class="viz-message"></p>
+              <div class="viz-metrics">
+                <span class="metric-pill">
+                  <span class="metric-pill-label">Віднімань:</span>
+                  <span id="gcd-subs">0</span>
+                </span>
+                <span class="metric-pill">
+                  <span class="metric-pill-label">НСД:</span>
+                  <span id="gcd-result">—</span>
+                </span>
+              </div>
+            </div>
+
+            <div class="gcd-workspace">
+              <!-- Блок-схема алгоритму -->
+              <div class="flowchart-wrap">
+                <svg
+                  id="gcd-flowchart"
+                  class="flowchart-svg"
+                  viewBox="0 0 460 510"
+                  role="img"
+                  aria-label="Блок-схема алгоритму Евкліда для пошуку НСД"
+                >
+                  <defs>
+                    <marker id="fc-arrowhead" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--text-muted)"></path>
+                    </marker>
+                  </defs>
+
+                  <!-- Стрілки переходів -->
+                  <!-- Початок -> Введення -->
+                  <line class="fc-arrow" x1="200" y1="48" x2="200" y2="74" marker-end="url(#fc-arrowhead)"></line>
+                  <!-- Введення -> Умова a = b -->
+                  <line class="fc-arrow" x1="200" y1="116" x2="200" y2="148" marker-end="url(#fc-arrowhead)"></line>
+
+                  <!-- a = b ? (Так -> праворуч до Виведення НСД) -->
+                  <polyline class="fc-arrow" points="274,184 375,184 375,244" marker-end="url(#fc-arrowhead)"></polyline>
+                  <text class="fc-branch-label" x="288" y="176">Так</text>
+
+                  <!-- Виведення НСД -> Кінець -->
+                  <line class="fc-arrow" x1="375" y1="288" x2="375" y2="334" marker-end="url(#fc-arrowhead)"></line>
+
+                  <!-- a = b ? (Ні -> вниз до a > b ?) -->
+                  <line class="fc-arrow" x1="200" y1="220" x2="200" y2="258" marker-end="url(#fc-arrowhead)"></line>
+                  <text class="fc-branch-label" x="210" y="242">Ні</text>
+
+                  <!-- a > b ? (Так -> ліворуч до a = a - b) -->
+                  <polyline class="fc-arrow" points="126,294 95,294 95,356" marker-end="url(#fc-arrowhead)"></polyline>
+                  <text class="fc-branch-label" x="102" y="286">Так</text>
+
+                  <!-- a > b ? (Ні -> праворуч до b = b - a) -->
+                  <polyline class="fc-arrow" points="274,294 274,356" marker-end="url(#fc-arrowhead)"></polyline>
+                  <text class="fc-branch-label" x="283" y="324">Ні</text>
+
+                  <!-- Петля повернення від a = a - b та b = b - a до входу перед a = b ? -->
+                  <polyline class="fc-arrow" points="95,400 95,456 26,456 26,132 198,132" marker-end="url(#fc-arrowhead)"></polyline>
+                  <polyline class="fc-arrow" points="274,400 274,456 95,456"></polyline>
+
+                  <!-- Блок 1: Початок -->
+                  <g class="fc-node" data-node="start">
+                    <rect class="fc-shape" x="135" y="10" width="130" height="38" rx="19" ry="19"></rect>
+                    <text class="fc-label fc-label-serif" x="200" y="29">Початок</text>
+                  </g>
+
+                  <!-- Блок 2: Введення a, b -->
+                  <g class="fc-node" data-node="input">
+                    <polygon class="fc-shape" points="132,76 282,76 268,116 118,116"></polygon>
+                    <text class="fc-label" x="200" y="96">Ввести a, b</text>
+                  </g>
+
+                  <!-- Блок 3: Умова a = b ? -->
+                  <g class="fc-node" data-node="eq">
+                    <polygon class="fc-shape" points="200,150 274,184 200,218 126,184"></polygon>
+                    <text class="fc-label" x="200" y="184">a = b ?</text>
+                  </g>
+
+                  <!-- Блок 4: Умова a > b ? -->
+                  <g class="fc-node" data-node="gt">
+                    <polygon class="fc-shape" points="200,260 274,294 200,328 126,294"></polygon>
+                    <text class="fc-label" x="200" y="294">a &gt; b ?</text>
+                  </g>
+
+                  <!-- Блок 5: a = a - b -->
+                  <g class="fc-node" data-node="sub-a">
+                    <rect class="fc-shape" x="35" y="358" width="120" height="42" rx="4" ry="4"></rect>
+                    <text class="fc-label" x="95" y="379">a = a − b</text>
+                  </g>
+
+                  <!-- Блок 6: b = b - a -->
+                  <g class="fc-node" data-node="sub-b">
+                    <rect class="fc-shape" x="214" y="358" width="120" height="42" rx="4" ry="4"></rect>
+                    <text class="fc-label" x="274" y="379">b = b − a</text>
+                  </g>
+
+                  <!-- Блок 7: Виведення НСД = a -->
+                  <g class="fc-node" data-node="output">
+                    <polygon class="fc-shape" points="315,246 447,246 435,288 303,288"></polygon>
+                    <text class="fc-label" x="375" y="267">НСД = a</text>
+                  </g>
+
+                  <!-- Блок 8: Кінець -->
+                  <g class="fc-node" data-node="end">
+                    <rect class="fc-shape" x="315" y="336" width="120" height="38" rx="19" ry="19"></rect>
+                    <text class="fc-label fc-label-serif" x="375" y="355">Кінець</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Панель поточного стану змінних і журналу -->
+              <div class="gcd-state-panel">
+                <div class="gcd-bars-card">
+                  <h3 class="gcd-subhead">Поточні значення змінних</h3>
+                  <div class="gcd-bar-row">
+                    <div class="gcd-bar-meta">
+                      <span>a</span>
+                      <span id="gcd-val-a">48</span>
+                    </div>
+                    <div class="gcd-bar-track">
+                      <div id="gcd-bar-a" class="gcd-bar-fill gcd-bar-fill-a" style="width: 100%"></div>
+                    </div>
+                  </div>
+                  <div class="gcd-bar-row">
+                    <div class="gcd-bar-meta">
+                      <span>b</span>
+                      <span id="gcd-val-b">18</span>
+                    </div>
+                    <div class="gcd-bar-track">
+                      <div id="gcd-bar-b" class="gcd-bar-fill gcd-bar-fill-b" style="width: 37.5%"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="gcd-log-card">
+                  <h3 class="gcd-subhead">Хід виконання</h3>
+                  <ul id="gcd-log" class="gcd-log-list"></ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="viz-legend">
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-4)"></span>Активний блок на блок-схемі
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-2)"></span>Знайдений результат (НСД)
+              </span>
+            </div>
+          </div>
+
+          <div class="step-controls">
+            <div class="step-buttons">
+              <button type="button" id="gcd-next" class="btn-academic btn-primary">Далі →</button>
+              <button type="button" id="gcd-reset" class="btn-academic btn-secondary">Скинути</button>
+              <button type="button" id="gcd-random" class="btn-academic btn-secondary">Випадкові числа</button>
+            </div>
+            <span id="gcd-progress" class="step-progress"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Візуалізація Машини Тюрінга (2 + 3 в унарній системі) -->
+      <section class="academic-section" aria-labelledby="tm-heading">
+        <div class="algo-section-head">
+          <h2 id="tm-heading" class="section-heading">Машина Тюрінга — обчислення суми 2 + 3</h2>
+          <div class="complexity-badges">
+            <span class="complexity-badge">Алфавіт: {1, +, □}</span>
+            <span class="complexity-badge">Унарний запис</span>
+          </div>
+        </div>
+
+        <div class="academic-card">
+          <p class="algo-idea">
+            Машина Тюрінга оперує нескінченною стрічкою з комірок, головкою читання/запису та скінченним набором
+            станів. Для наочності числа задано в унарній системі числення: <span class="code-inline">2 = 11</span>,
+            <span class="code-inline">3 = 111</span>, отже вхідний вираз має вигляд
+            <span class="code-inline">11+111</span>. Ідея алгоритму проста: замінити символ
+            <span class="code-inline">+</span> на <span class="code-inline">1</span> (з’єднавши обидва числа),
+            дійти до кінця ряду одиниць і стерти одну зайву <span class="code-inline">1</span>, отримавши
+            <span class="code-inline">11111</span> (= 5).
+          </p>
+
+          <div class="viz-box">
+            <div class="viz-status-bar">
+              <p id="tm-message" class="viz-message"></p>
+              <div class="viz-metrics">
+                <span class="metric-pill">
+                  <span class="metric-pill-label">Стан:</span>
+                  <span id="tm-state">q₀</span>
+                </span>
+                <span class="metric-pill">
+                  <span class="metric-pill-label">Тактів:</span>
+                  <span id="tm-steps">0</span>
+                </span>
+                <span class="metric-pill">
+                  <span class="metric-pill-label">Результат:</span>
+                  <span id="tm-result">—</span>
+                </span>
+              </div>
+            </div>
+
+            <!-- Стрічка Машини Тюрінга -->
+            <div class="tm-tape-container">
+              <div id="tm-tape" class="tm-tape" role="region" aria-label="Стрічка Машини Тюрінга"></div>
+            </div>
+
+            <!-- Таблиця переходів та журнал -->
+            <div class="tm-details-grid">
+              <div class="tm-table-card">
+                <h3 class="gcd-subhead">Таблиця переходів δ(q, s) → (запис, зсув, новий стан)</h3>
+                <div class="tm-table-wrap">
+                  <table class="tm-table" aria-label="Таблиця переходів Машини Тюрінга">
+                    <thead>
+                      <tr>
+                        <th>Стан \ Символ</th>
+                        <th>1</th>
+                        <th>+</th>
+                        <th>□</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">q₀ <span class="tm-state-hint">пошук «+»</span></th>
+                        <td data-rule="q0:1">1, R, q₀</td>
+                        <td data-rule="q0:+">1, R, q₁</td>
+                        <td class="tm-rule-empty">—</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">q₁ <span class="tm-state-hint">пошук кінця</span></th>
+                        <td data-rule="q1:1">1, R, q₁</td>
+                        <td class="tm-rule-empty">—</td>
+                        <td data-rule="q1:□">□, L, q₂</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">q₂ <span class="tm-state-hint">стирання «1»</span></th>
+                        <td data-rule="q2:1">□, S, H</td>
+                        <td class="tm-rule-empty">—</td>
+                        <td class="tm-rule-empty">—</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <p class="tm-shift-note">
+                  Зсув головки: <span class="code-inline">R</span> — праворуч,
+                  <span class="code-inline">L</span> — ліворуч,
+                  <span class="code-inline">S</span> — на місці,
+                  <span class="code-inline">H</span> — зупинка (Halt).
+                </p>
+              </div>
+
+              <div class="gcd-log-card">
+                <h3 class="gcd-subhead">Журнал переходів</h3>
+                <ul id="tm-log" class="gcd-log-list"></ul>
+              </div>
+            </div>
+
+            <div class="viz-legend">
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-4)"></span>Поточна комірка (під головкою) та активне правило
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-1)"></span>Змінений символ
+              </span>
+              <span class="viz-legend-item">
+                <span class="viz-swatch" style="background-color: var(--series-2)"></span>Підсумкова сума (2 + 3 = 5)
+              </span>
+            </div>
+          </div>
+
+          <div class="step-controls">
+            <div class="step-buttons">
+              <button type="button" id="tm-next" class="btn-academic btn-primary">Далі →</button>
+              <button type="button" id="tm-auto" class="btn-academic btn-secondary">▶ Авто</button>
+              <button type="button" id="tm-reset" class="btn-academic btn-secondary">Скинути</button>
+              <label class="tm-speed-label" for="tm-speed">
+                Швидкість:
+                <select id="tm-speed" class="tm-speed-select">
+                  <option value="1200">Повільно</option>
+                  <option value="750" selected>Середньо</option>
+                  <option value="350">Швидко</option>
+                </select>
+              </label>
+            </div>
+            <span id="tm-progress" class="step-progress"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="academic-footer">
+      <span>Лекція №1 · Поняття алгоритму (алгоритм Евкліда, Машина Тюрінга)</span>
+      <span>Інтерактивна візуалізація · HTML / CSS / JavaScript</span>
+    </footer>
+  </div>
+
+  <script src="euclid.js"></script>
+  <script src="turing.js"></script>
+</body>
+</html>
