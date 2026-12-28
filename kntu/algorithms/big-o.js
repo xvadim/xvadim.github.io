@@ -849,6 +849,216 @@
       syncFactorialControls();
       renderMainChart();
     });
+
+    initBinarySearch();
+  }
+
+  // =========================================================================
+  // Binary Search Interactive Visualization (O(log n), no code block)
+  // =========================================================================
+  function initBinarySearch() {
+    const arrayEl = document.getElementById("bsearch-array");
+    const targetInput = document.getElementById("bsearch-target");
+    const messageEl = document.getElementById("bsearch-message");
+    const compsEl = document.getElementById("bsearch-comps");
+    const resultEl = document.getElementById("bsearch-result");
+    const nextBtn = document.getElementById("bsearch-next");
+    const resetBtn = document.getElementById("bsearch-reset");
+    const shuffleBtn = document.getElementById("bsearch-shuffle");
+    const progressEl = document.getElementById("bsearch-progress");
+
+    if (!arrayEl) return;
+
+    let arr = [3, 7, 12, 18, 24, 31, 39, 45, 52, 64, 78];
+    let target = 45;
+    let steps = [];
+    let stepIndex = 0;
+
+    function generateSortedArray(len = 11) {
+      const set = new Set();
+      while (set.size < len) {
+        set.add(Math.floor(Math.random() * 94) + 3);
+      }
+      return Array.from(set).sort((a, b) => a - b);
+    }
+
+    function buildSteps(sortedArr, key) {
+      let lo = 0;
+      let hi = sortedArr.length - 1;
+      let comparisons = 0;
+
+      const trace = [
+        {
+          lo,
+          hi,
+          mid: null,
+          foundIdx: null,
+          done: false,
+          comparisons: 0,
+          resultText: "—",
+          message: `Шукаємо значення ${key} у відсортованому діапазоні [${lo}..${hi}]. Натисніть «Далі →».`
+        }
+      ];
+
+      while (lo <= hi) {
+        const mid = Math.floor((lo + hi) / 2);
+        comparisons++;
+        const midVal = sortedArr[mid];
+
+        if (midVal === key) {
+          trace.push({
+            lo,
+            hi,
+            mid,
+            foundIdx: mid,
+            done: true,
+            comparisons,
+            resultText: String(mid),
+            message: `Середній елемент arr[${mid}] = ${midVal} дорівнює ${key} — індекс знайдено за ${comparisons} порівнянь!`
+          });
+          return trace;
+        }
+
+        if (midVal < key) {
+          trace.push({
+            lo,
+            hi,
+            mid,
+            foundIdx: null,
+            done: false,
+            comparisons,
+            resultText: "—",
+            message: `arr[${mid}] = ${midVal} < ${key} — відкидаємо ліву частину [${lo}..${mid}], переходимо до [${mid + 1}..${hi}].`
+          });
+          lo = mid + 1;
+        } else {
+          trace.push({
+            lo,
+            hi,
+            mid,
+            foundIdx: null,
+            done: false,
+            comparisons,
+            resultText: "—",
+            message: `arr[${mid}] = ${midVal} > ${key} — відкидаємо праву частину [${mid}..${hi}], переходимо до [${lo}..${mid - 1}].`
+          });
+          hi = mid - 1;
+        }
+      }
+
+      trace.push({
+        lo,
+        hi,
+        mid: null,
+        foundIdx: -1,
+        done: true,
+        comparisons,
+        resultText: "-1",
+        message: `Діапазон пошуку порожній (L > R): значення ${key} у масиві відсутнє. Повертаємо -1.`
+      });
+
+      return trace;
+    }
+
+    function rebuild(newTarget) {
+      if (typeof newTarget === "number" && Number.isFinite(newTarget)) {
+        target = newTarget;
+        targetInput.value = String(target);
+      }
+      steps = buildSteps(arr, target);
+      stepIndex = 0;
+      render();
+    }
+
+    function render() {
+      const step = steps[stepIndex];
+      messageEl.textContent = step.message;
+      compsEl.textContent = String(step.comparisons);
+      resultEl.textContent = step.resultText;
+      progressEl.textContent = `Крок ${stepIndex} / ${steps.length - 1}`;
+
+      nextBtn.disabled = stepIndex >= steps.length - 1;
+      resetBtn.disabled = stepIndex === 0;
+
+      arrayEl.innerHTML = "";
+      arr.forEach((val, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "bsearch-slot";
+        slot.setAttribute("role", "listitem");
+
+        const outside = idx < step.lo || idx > step.hi;
+        if (outside) slot.classList.add("is-discarded");
+        if (step.mid === idx && step.foundIdx === null) slot.classList.add("is-mid");
+        if (step.foundIdx === idx) slot.classList.add("is-found");
+
+        const ptrRow = document.createElement("div");
+        ptrRow.className = "bsearch-pointers";
+
+        if (!step.done || step.foundIdx !== -1) {
+          if (idx === step.lo && step.lo <= step.hi) {
+            const p = document.createElement("span");
+            p.className = "bsearch-ptr bsearch-ptr-l";
+            p.textContent = "L";
+            ptrRow.appendChild(p);
+          }
+          if (idx === step.mid) {
+            const p = document.createElement("span");
+            p.className = "bsearch-ptr bsearch-ptr-m";
+            p.textContent = "M";
+            ptrRow.appendChild(p);
+          }
+          if (idx === step.hi && step.lo <= step.hi) {
+            const p = document.createElement("span");
+            p.className = "bsearch-ptr bsearch-ptr-r";
+            p.textContent = "R";
+            ptrRow.appendChild(p);
+          }
+        }
+
+        const cellBtn = document.createElement("button");
+        cellBtn.type = "button";
+        cellBtn.className = "bsearch-cell";
+        cellBtn.textContent = String(val);
+        cellBtn.title = `Обрати ${val} (індекс ${idx}) як шукане значення`;
+        cellBtn.addEventListener("click", () => rebuild(val));
+
+        const idxEl = document.createElement("span");
+        idxEl.className = "bsearch-idx";
+        idxEl.textContent = String(idx);
+
+        slot.appendChild(ptrRow);
+        slot.appendChild(cellBtn);
+        slot.appendChild(idxEl);
+        arrayEl.appendChild(slot);
+      });
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (stepIndex < steps.length - 1) {
+        stepIndex++;
+        render();
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      stepIndex = 0;
+      render();
+    });
+
+    shuffleBtn.addEventListener("click", () => {
+      arr = generateSortedArray(11);
+      const randomIdx = Math.floor(Math.random() * arr.length);
+      rebuild(arr[randomIdx]);
+    });
+
+    targetInput.addEventListener("change", () => {
+      const parsed = Number(targetInput.value);
+      if (Number.isFinite(parsed)) {
+        rebuild(parsed);
+      }
+    });
+
+    rebuild(target);
   }
 
   init();
